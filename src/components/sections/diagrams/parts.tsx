@@ -1,41 +1,4 @@
-import { cn } from "@/lib/cn";
 import { Asset } from "@/components/ui/asset";
-
-/** Decorative skeleton line used in the mock cards (Figma "Rectangle" 4–6px high). */
-export function Bar({
-  w,
-  h,
-  tone,
-  className,
-}: {
-  w: number;
-  h: number;
-  tone: "espresso" | "subtle" | "aqua" | "terracotta";
-  className?: string;
-}) {
-  const tones = {
-    espresso: "bg-espresso",
-    subtle: "bg-border-subtle",
-    aqua: "bg-aqua",
-    terracotta: "bg-terracotta",
-  } as const;
-  return (
-    <span
-      aria-hidden
-      className={cn("block shrink-0 rounded-[1px]", tones[tone], className)}
-      style={{ width: w, height: h }}
-    />
-  );
-}
-
-/** Fixed-size box for a diagram step; its children are positioned with <Abs>. */
-export function Box({ w, h, children }: { w: number; h: number; children: React.ReactNode }) {
-  return (
-    <div className="relative shrink-0" style={{ width: w, height: h }}>
-      {children}
-    </div>
-  );
-}
 
 /** Arrow between steps in the stacked (mobile) layouts: points down. */
 export function DownArrow() {
