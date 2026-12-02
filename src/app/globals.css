@@ -284,26 +284,11 @@ html {
   }
 }
 
-/* Warranty diagram (03): ticket pop, stack drop, connector pulses, submit badge */
-@keyframes ticket-pop {
+/* Warranty diagram (03): repair slip entrance, ghost cursor click, claim pop */
+@keyframes warranty-slip-in {
   0% {
-    transform: translate(-2px, -8px) rotate(-1deg) scale(0.97);
-    opacity: 0.7;
-  }
-  100% {
-    transform: translate(0, 0) rotate(0deg) scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes stack-drop {
-  0% {
-    transform: translateY(-18px);
+    transform: translateY(-6px);
     opacity: 0;
-  }
-  65% {
-    transform: translateY(2px);
-    opacity: 1;
   }
   100% {
     transform: translateY(0);
@@ -311,64 +296,65 @@ html {
   }
 }
 
-@keyframes pulse-x {
-  0% {
-    transform: translateX(0);
-    opacity: 0;
+@keyframes warranty-cursor-click {
+  0%,
+  100% {
+    transform: scale(1);
   }
-  15%,
-  85% {
-    opacity: 1;
+  45% {
+    transform: scale(0.84);
+  }
+}
+
+@keyframes warranty-click-ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
   }
   100% {
-    transform: translateX(52px);
+    transform: scale(2.1);
     opacity: 0;
   }
 }
 
-@keyframes pulse-y {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  15%,
-  85% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(32px);
-    opacity: 0;
-  }
-}
-
-@keyframes badge-pulse {
+@keyframes warranty-claim-pop {
   0%,
   100% {
     transform: scale(1);
   }
   40% {
-    transform: scale(1.08);
+    transform: scale(1.06);
   }
 }
 
-.anim-ticket-pop {
-  animation: ticket-pop 320ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+@keyframes warranty-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 
-.anim-stack-drop {
-  animation: stack-drop 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.anim-warranty-slip {
+  animation: warranty-slip-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.anim-pulse-x {
-  animation: pulse-x 380ms ease-in-out both;
+.anim-cursor-click {
+  animation: warranty-cursor-click 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.anim-pulse-y {
-  animation: pulse-y 380ms ease-in-out both;
+.anim-click-ring {
+  animation: warranty-click-ring 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.anim-badge-pulse {
-  animation: badge-pulse 450ms ease-out both;
+.anim-claim-pop {
+  animation: warranty-claim-pop 420ms ease-out both;
+}
+
+.anim-live-pulse {
+  animation: warranty-live-pulse 1.1s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -385,11 +371,11 @@ html {
     animation: none;
   }
 
-  .anim-ticket-pop,
-  .anim-stack-drop,
-  .anim-pulse-x,
-  .anim-pulse-y,
-  .anim-badge-pulse {
+  .anim-warranty-slip,
+  .anim-cursor-click,
+  .anim-click-ring,
+  .anim-claim-pop,
+  .anim-live-pulse {
     animation: none;
   }
 }
