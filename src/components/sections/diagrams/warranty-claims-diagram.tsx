@@ -536,7 +536,7 @@ export function WarrantyClaimsDiagram() {
               completedCount={completedCount}
               latestIndex={latestIndex}
               onSelect={jump}
-              className="absolute top-[262px] left-[396px] z-20 w-[176px]"
+              className="absolute top-[254px] left-[396px] z-20 w-[176px]"
             />
           </div>
         </div>

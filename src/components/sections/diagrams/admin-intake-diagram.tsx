@@ -228,7 +228,7 @@ function CompactRoutingCard({
                 "flex items-center gap-2 rounded-[2px] px-2 py-1.5 text-left outline-none transition-all duration-300",
                 isActive
                   ? "border border-[#A0C9CB] bg-[#A0C9CB]/25 opacity-100 shadow-sm"
-                  : "border border-transparent opacity-45 hover:opacity-75",
+                  : "border border-[#C8C2B6]/50 opacity-75 hover:border-[#733635]/40 hover:opacity-100",
               )}
             >
               {/* 10x10px Checkbox */}
@@ -277,15 +277,26 @@ const DRAFT_REPLIES = [
 function CompactDraftCard({
   activeMode,
   phase,
+  onApprove,
   className,
 }: {
   activeMode: Mode;
   phase: Phase;
+  onApprove: () => void;
   className?: string;
 }) {
   const currentReply = DRAFT_REPLIES[activeMode];
   const [typedChars, setTypedChars] = useState(0);
   const [isReviewActive, setIsReviewActive] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    if (!sent) return;
+    const nextTimer = setTimeout(() => {
+      onApprove();
+    }, 850);
+    return () => clearTimeout(nextTimer);
+  }, [sent, onApprove]);
 
   useEffect(() => {
     if (phase !== "drafting") {
@@ -356,12 +367,21 @@ function CompactDraftCard({
       <div className="flex items-center justify-end">
         <button
           type="button"
+          onClick={() => {
+            if (!sent) {
+              setTypedChars(currentReply.length);
+              setSent(true);
+            }
+          }}
           className={cn(
-            "rounded-[2px] bg-[#FF6037] px-2.5 py-1 font-body text-[10px] leading-none font-semibold uppercase tracking-wider text-[#F5F4ED] transition-all duration-300",
-            isReviewActive && "scale-105 ring-2 ring-[#FF6037]/50 shadow-sm brightness-105",
+            "cursor-pointer rounded-[2px] px-2.5 py-1 font-body text-[10px] leading-none font-semibold uppercase tracking-wider text-[#F5F4ED] transition-all duration-200",
+            sent
+              ? "bg-[#351E1C] scale-100"
+              : "bg-[#FF6037] hover:brightness-95",
+            !sent && isReviewActive && "scale-105 ring-2 ring-[#FF6037]/50 shadow-sm brightness-105",
           )}
         >
-          Approve &amp; Send
+          {sent ? "✓ Sent" : "Approve & Send"}
         </button>
       </div>
     </div>
@@ -769,7 +789,12 @@ export function AdminIntakeDiagram() {
               phase={phase}
               onSelect={selectMode}
             />
-            <CompactDraftCard key={`${activeMode}-${phase}`} activeMode={activeMode} phase={phase} />
+            <CompactDraftCard
+              key={`${activeMode}-${phase}`}
+              activeMode={activeMode}
+              phase={phase}
+              onApprove={toggle}
+            />
           </div>
         </div>
       }
@@ -783,7 +808,12 @@ export function AdminIntakeDiagram() {
             onSelect={selectMode}
           />
           <DownArrow />
-          <CompactDraftCard key={`${activeMode}-${phase}`} activeMode={activeMode} phase={phase} />
+          <CompactDraftCard
+            key={`${activeMode}-${phase}`}
+            activeMode={activeMode}
+            phase={phase}
+            onApprove={toggle}
+          />
         </div>
       }
     />

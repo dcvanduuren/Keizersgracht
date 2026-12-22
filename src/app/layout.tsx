@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins, Sintony } from "next/font/google";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/data/site";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -16,9 +17,34 @@ const sintony = Sintony({
   display: "swap",
 });
 
+const fullTitle = `${SITE_NAME} — ${SITE_TAGLINE}`;
+
 export const metadata: Metadata = {
-  title: "Studio - AI · Automations · Software",
-  description: "Custom software, automations, and AI, built around how your team already operates.",
+  metadataBase: new URL(SITE_URL),
+  title: fullTitle,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: fullTitle,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/assets/hero-group-3375-muted.jpg",
+        width: 1200,
+        height: 1230,
+        alt: "Sunset Studio founders Kilan van Loo and Cheremy Pongajow",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: fullTitle,
+    description: SITE_DESCRIPTION,
+    images: ["/assets/hero-group-3375-muted.jpg"],
+  },
 };
 
 export default function RootLayout({

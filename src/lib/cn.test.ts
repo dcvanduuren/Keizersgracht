@@ -13,4 +13,10 @@ describe("cn", () => {
   it("returns an empty string when everything is falsy", () => {
     expect(cn(false, null, undefined)).toBe("");
   });
+
+  it("resolves conflicting Tailwind utility classes in favor of later entries", () => {
+    expect(cn("relative flex flex-col", "absolute top-[252px] left-[396px]")).toBe(
+      "flex flex-col absolute top-[252px] left-[396px]",
+    );
+  });
 });

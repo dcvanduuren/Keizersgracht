@@ -6,7 +6,7 @@ import Image from "next/image";
  * making logos fade out seamlessly into an invisible line on the left and return from the right.
  */
 const logos = [
-  { name: "De Betonboorder", href: "https://debetonboorder.nl", file: "logo-debetonboorder", w: 206, h: 34, cls: "w-[134px] md:w-[169px] xl:w-[206px]" },
+  { name: "De Betonboorder", href: "https://debetonboorder.nl", file: "logo-debetonboorder-full", w: 387, h: 61, cls: "w-[140px] md:w-[178px] xl:w-[216px]" },
   { name: "LooLa Adventure Resort", href: "https://www.loola.net", file: "logo-loola", w: 132, h: 46, cls: "w-[86px] md:w-[108px] xl:w-[132px]" },
   { name: "Tellet", href: "https://tellet.ai", file: "logo-telet", w: 97, h: 38, cls: "w-[63px] md:w-[80px] xl:w-[97px]" },
   { name: "Safe Water Gardens", href: "https://safewatergardens.org", file: "logo-safewatergardens", w: 174, h: 60, cls: "w-[113px] md:w-[143px] xl:w-[174px]" },

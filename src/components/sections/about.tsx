@@ -24,17 +24,19 @@ function TeamCard({ member }: { member: TeamMember }) {
       {/* Floating text sheet at bottom: moves up on hover */}
       <div className="relative z-10 flex flex-col justify-between bg-sand p-5 shadow-[0_-4px_16px_rgba(53,30,28,0.04)] transition-transform duration-300 ease-out">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display text-[19px] font-bold tracking-name text-espresso">{member.name}</h3>
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="font-display text-[19px] leading-snug font-bold tracking-name text-espresso">
+              {member.name}
+            </h3>
             <a
               href={member.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex transition-transform hover:scale-105"
+              className="inline-flex shrink-0 transition-transform hover:scale-105"
               aria-label={`${member.name}'s LinkedIn profile`}
             >
               <Badge variant="link">
-                <Asset name="icon-linkedin" width={10} height={10} />
+                <Asset name="icon-linkedin" width={12} height={12} />
                 LinkedIn
               </Badge>
             </a>
