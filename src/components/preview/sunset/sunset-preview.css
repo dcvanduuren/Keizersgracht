@@ -1,0 +1,302 @@
+/*
+ * Scoped stylesheet for /preview/sunset — Air Max Plus OG Sunset iteration sandbox.
+ * Leaves the live `/` route completely untouched while overriding Tailwind v4 @theme
+ * CSS variables and gradient washes inside `.sunset-og-preview`.
+ */
+
+.sunset-og-preview {
+  /* Default OG Sunset Accent Spectrum (small details only) */
+  --sunset-amber: #F5A623;
+  --sunset-amber-soft: #FDF1DA;
+  --sunset-orange: #E55217;
+  --sunset-orange-bright: #F25E1B;
+  --sunset-crimson: #C62032;
+  --sunset-crimson-soft: #FCE8EA;
+  --sunset-shank: #CFD4D8; /* Neutral silver-mist accent (echoes Air Max Plus midfoot shank) */
+  --sunset-thread: linear-gradient(90deg, #F5A623 0%, #F25E1B 52%, #C62032 100%);
+
+  /* Default Base Background: Warm Chalk (softened sneaker-midsole off-white) */
+  --sunset-base: #F9F7F3;
+  --sunset-surface: #FFFFFF;
+  --sunset-inset: #F1EDE7;
+  --sunset-frame: #EDE9E2;
+  --sunset-card-border: rgba(38, 33, 32, 0.09);
+
+  /* Default Ink: Non-dominant Soft Warm Charcoal */
+  --sunset-ink: #262120;
+  --sunset-sec: #635652;
+  --sunset-muted: #847873;
+  --sunset-border-subtle: #D8D1C8;
+  --sunset-border-hairline: rgba(38, 33, 32, 0.08);
+
+  /* Minimal-contrast flow opacity multipliers (Whisper default) */
+  --wash-amber: 0.07;
+  --wash-orange: 0.055;
+  --wash-crimson: 0.04;
+  --card-amber: 0.095;
+  --card-orange: 0.075;
+  --card-crimson: 0.055;
+
+  /* Map into Tailwind v4 @theme tokens so reused live sections update seamlessly */
+  --color-canvas: var(--sunset-base);
+  --color-sand: var(--sunset-inset);
+  --color-border-subtle: var(--sunset-border-subtle);
+  --color-border-hairline: var(--sunset-border-hairline);
+  --color-espresso: var(--sunset-ink);
+  --color-terracotta: var(--sunset-sec);
+  --color-terracotta-muted: color-mix(in srgb, var(--sunset-sec) 55%, transparent);
+  --color-taupe: var(--sunset-muted);
+  --color-coral: var(--sunset-orange);
+  --color-coral-muted: rgba(229, 82, 23, 0.1);
+  --color-aqua: var(--sunset-amber);
+  --color-aqua-muted: rgba(245, 166, 35, 0.28);
+  --color-frosted-white: rgba(255, 255, 255, 0.85);
+  --shadow-card: 0px 10px 26px 0px rgba(38, 33, 32, 0.06);
+
+  background-color: var(--sunset-base);
+  color: var(--sunset-ink);
+  min-height: 100vh;
+  transition: background-color 260ms ease, color 220ms ease;
+}
+
+/* ---------------- Base Canvas Presets ---------------- */
+
+.sunset-og-preview[data-base="warm-chalk"] {
+  --sunset-base: #F9F7F3;
+  --sunset-surface: #FFFFFF;
+  --sunset-inset: #F1EDE7;
+  --sunset-frame: #EEEAE3;
+  --sunset-border-subtle: #D9D2C9;
+}
+
+.sunset-og-preview[data-base="pure-midsole"] {
+  --sunset-base: #FCFCFA;
+  --sunset-surface: #FFFFFF;
+  --sunset-inset: #F3F2EE;
+  --sunset-frame: #F0EFEA;
+  --sunset-border-subtle: #DCDAD4;
+}
+
+.sunset-og-preview[data-base="sunlit-cream"] {
+  --sunset-base: #F5F1E9;
+  --sunset-surface: #FCFBF8;
+  --sunset-inset: #ECE6DC;
+  --sunset-frame: #E8E1D6;
+  --sunset-border-subtle: #D2C9BC;
+}
+
+.sunset-og-preview[data-base="warm-stone"] {
+  --sunset-base: #EFECE6;
+  --sunset-surface: #FAF9F6;
+  --sunset-inset: #E6E1D9;
+  --sunset-frame: #E2DDD4;
+  --sunset-border-subtle: #CBC3B8;
+}
+
+.sunset-og-preview[data-base="blush-paper"] {
+  --sunset-base: #FAF5F1;
+  --sunset-surface: #FFFDFA;
+  --sunset-inset: #F3EAE4;
+  --sunset-frame: #EFE5DE;
+  --sunset-border-subtle: #DECFC5;
+}
+
+/* ---------------- Dark Weight Presets (black always non-dominant) ---------------- */
+
+.sunset-og-preview[data-ink="soft-charcoal"] {
+  --sunset-ink: #272220;
+  --sunset-sec: #635652;
+  --sunset-muted: #847873;
+  --sunset-card-border: rgba(39, 34, 32, 0.09);
+  --sunset-border-hairline: rgba(39, 34, 32, 0.08);
+}
+
+.sunset-og-preview[data-ink="crisp-obsidian"] {
+  --sunset-ink: #171515;
+  --sunset-sec: #574D4A;
+  --sunset-muted: #7B716D;
+  --sunset-card-border: rgba(23, 21, 21, 0.11);
+  --sunset-border-hairline: rgba(23, 21, 21, 0.09);
+}
+
+/* ---------------- Gradient Flow Intensity Presets ---------------- */
+
+.sunset-og-preview[data-flow="whisper"] {
+  --wash-amber: 0.07;
+  --wash-orange: 0.052;
+  --wash-crimson: 0.036;
+  --card-amber: 0.1;
+  --card-orange: 0.075;
+  --card-crimson: 0.055;
+}
+
+.sunset-og-preview[data-flow="soft-flow"] {
+  --wash-amber: 0.115;
+  --wash-orange: 0.088;
+  --wash-crimson: 0.062;
+  --card-amber: 0.16;
+  --card-orange: 0.125;
+  --card-crimson: 0.09;
+}
+
+.sunset-og-preview[data-flow="minimal-flat"] {
+  --wash-amber: 0.02;
+  --wash-orange: 0.015;
+  --wash-crimson: 0.01;
+  --card-amber: 0.035;
+  --card-orange: 0.025;
+  --card-crimson: 0.02;
+}
+
+/* ---------------- Primary CTA Refinement (light crisp text on sunset flame — zero heavy black slabs) ---------------- */
+
+.sunset-og-preview a.bg-coral,
+.sunset-og-preview button.bg-coral {
+  background-image: linear-gradient(135deg, #F26A1E 0%, #DF4B16 100%);
+  color: #FFFDFB;
+}
+
+.sunset-og-preview a.bg-coral:hover,
+.sunset-og-preview button.bg-coral:hover {
+  color: #FFFDFB;
+  filter: brightness(0.96);
+}
+
+/* ---------------- Minimal-Contrast OG Sunset Atmospheric Washes ----------------
+ * All planes stay inside ONE golden-hour continuum (Amber → Tangerine → Rose)
+ * and feather cleanly back to `--sunset-base` at edges so nothing feels blocky.
+ */
+
+.sunset-og-preview .bg-hero-glows {
+  background-image:
+    radial-gradient(
+      ellipse 78% 72% at 96% 4%,
+      rgba(245, 166, 35, var(--wash-amber)) 0%,
+      rgba(245, 166, 35, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 88% 68% at 2% 96%,
+      rgba(242, 94, 27, var(--wash-orange)) 0%,
+      rgba(242, 94, 27, 0) 68%
+    ),
+    radial-gradient(
+      ellipse 44% 58% at 52% 106%,
+      rgba(198, 32, 50, var(--wash-crimson)) 0%,
+      rgba(198, 32, 50, 0) 72%
+    );
+}
+
+.sunset-og-preview .bg-section-orbit {
+  background-color: var(--sunset-base);
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--sunset-base) 0%,
+      transparent 10%,
+      transparent 90%,
+      var(--sunset-base) 100%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(245, 166, 35, var(--wash-amber)) 0%,
+      var(--sunset-base) 52%,
+      rgba(242, 94, 27, var(--wash-orange)) 100%
+    );
+}
+
+/* Case Study 01 — Early Golden Hour (whisper amber → apricot) */
+.sunset-og-preview .bg-gradient-coral {
+  background-color: var(--sunset-surface);
+  background-image: linear-gradient(
+    105deg,
+    var(--sunset-surface) 0%,
+    rgba(245, 166, 35, var(--card-amber)) 54%,
+    rgba(242, 94, 27, var(--card-orange)) 100%
+  );
+}
+
+/* Case Study 02 — Mid Sunset Flow (whisper apricot → tangerine mist, NO aqua jump) */
+.sunset-og-preview .bg-gradient-aqua {
+  background-color: var(--sunset-surface);
+  background-image: linear-gradient(
+    105deg,
+    var(--sunset-surface) 0%,
+    rgba(242, 94, 27, var(--card-orange)) 54%,
+    rgba(245, 166, 35, var(--card-amber)) 100%
+  );
+}
+
+/* Case Study 03 — Deep Horizon Blush (whisper tangerine → sunset crimson mist) */
+.sunset-og-preview .bg-gradient-stone {
+  background-color: var(--sunset-surface);
+  background-image: linear-gradient(
+    105deg,
+    var(--sunset-surface) 0%,
+    rgba(198, 32, 50, var(--card-crimson)) 56%,
+    rgba(242, 94, 27, var(--card-orange)) 100%
+  );
+}
+
+/* How We Work — Seamless low-contrast amber-to-apricot band */
+.sunset-og-preview .bg-section-coral {
+  background-color: var(--sunset-base);
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--sunset-base) 0%,
+      transparent 12%,
+      transparent 88%,
+      var(--sunset-base) 100%
+    ),
+    linear-gradient(
+      100deg,
+      rgba(245, 166, 35, var(--wash-amber)) 0%,
+      rgba(242, 94, 27, var(--wash-orange)) 55%,
+      var(--sunset-base) 100%
+    );
+}
+
+/* About Us — Seamless low-contrast sunset-rose-to-amber band (replaces mint aqua band) */
+.sunset-og-preview .bg-section-aqua {
+  background-color: var(--sunset-base);
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--sunset-base) 0%,
+      transparent 12%,
+      transparent 88%,
+      var(--sunset-base) 100%
+    ),
+    linear-gradient(
+      100deg,
+      var(--sunset-base) 0%,
+      rgba(198, 32, 50, var(--wash-crimson)) 52%,
+      rgba(245, 166, 35, var(--wash-amber)) 100%
+    );
+}
+
+/* Contact — Gentle closing sunset afterglow behind the form */
+.sunset-og-preview .bg-gradient-talk {
+  background-color: var(--sunset-base);
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--sunset-base) 0%,
+      transparent 14%
+    ),
+    linear-gradient(
+      105deg,
+      var(--sunset-base) 0%,
+      rgba(245, 166, 35, var(--wash-amber)) 58%,
+      rgba(242, 94, 27, var(--wash-orange)) 100%
+    );
+}
+
+/* Subtle lifted card look for Contact Form & Team Cards inside the preview */
+.sunset-og-preview #contact form {
+  background-color: color-mix(in srgb, var(--sunset-surface) 84%, transparent);
+}
+
+.sunset-og-preview #about article {
+  background-color: var(--sunset-surface);
+}
