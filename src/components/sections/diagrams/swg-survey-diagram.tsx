@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
-import { DownArrow, stepNote, stepTitle } from "./parts";
+import { useInView } from "@/lib/use-in-view";
 import { DiagramFrame } from "./diagram-frame";
 
 /* ------------------------------------------------------------------ */
@@ -65,11 +65,11 @@ function IntakeCard({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 rounded-[3px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] p-3 shadow-card",
+        "flex flex-col gap-3 rounded-[9px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] p-3 shadow-card",
         className,
       )}
     >
-      <div className="flex h-8 w-8 items-center justify-center rounded-[2px] bg-[#ECECDC]">
+      <div className="flex h-8 w-8 items-center justify-center rounded-[6px] bg-[#ECECDC]">
         <DropletIcon />
       </div>
 
@@ -292,7 +292,7 @@ function InspectionCard({ activeNode }: { activeNode: number }) {
 
   return (
     <div
-      className="pointer-events-none absolute z-20 w-[184px] rounded-[3px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] p-3 shadow-card transition-all duration-300 ease-out"
+      className="pointer-events-none absolute z-20 w-[184px] rounded-[9px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] p-3 shadow-card transition-all duration-300 ease-out"
       style={{
         left: `${household.cardPos.left}px`,
         top: `${household.cardPos.top}px`,
@@ -324,12 +324,21 @@ function InspectionCard({ activeNode }: { activeNode: number }) {
 function KampungMap({
   activeNode,
   onSelectNode,
+  className,
 }: {
   activeNode: number;
   onSelectNode: (idx: number) => void;
+  className?: string;
 }) {
   return (
-    <svg viewBox="0 0 340 340" width="340" height="340" fill="none" aria-hidden="false">
+    <svg
+      viewBox="0 0 340 340"
+      width="340"
+      height="340"
+      fill="none"
+      aria-hidden="false"
+      className={cn("size-full", className)}
+    >
       {/* Parcels */}
       {PARCELS.map((d) => (
         <path key={d} d={d} fill="#ECE8E1" fillOpacity="0.7" stroke="#C8C2B6" strokeWidth="1" />
@@ -406,7 +415,7 @@ function KampungMap({
                 y={node.y - 4}
                 width="24"
                 height="24"
-                rx="3"
+                rx="6"
                 fill="none"
                 stroke="#FF6037"
                 strokeWidth="1.5"
@@ -418,13 +427,22 @@ function KampungMap({
               />
             )}
 
+            {/* Invisible 44×44 touch hit target around each pin */}
+            <rect
+              x={node.x - 14}
+              y={node.y - 14}
+              width="44"
+              height="44"
+              fill="transparent"
+            />
+
             {/* Chamfered square marker */}
             <rect
               x={node.x}
               y={node.y}
               width="16"
               height="16"
-              rx="2"
+              rx="4"
               fill={isSurveyed ? "#FF6037" : "#ECECDC"}
               stroke={isSurveyed ? "#351E1C" : "#733635"}
               strokeWidth="1.5"
@@ -478,7 +496,7 @@ function SwgOperationsCard({
   return (
     <div
       className={cn(
-        "flex flex-col justify-between rounded-[3px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] p-3 shadow-card transition-all duration-300",
+        "flex flex-col justify-between rounded-[9px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] p-3 shadow-card transition-all duration-300",
         className,
       )}
     >
@@ -501,7 +519,7 @@ function SwgOperationsCard({
             <div
               key={i}
               className={cn(
-                "h-3.5 w-3.5 rounded-[2px] border transition-all duration-500",
+                "h-3.5 w-3.5 rounded-[4px] border transition-all duration-500",
                 isFilled
                   ? "bg-[#FF6037] border-[#351E1C]"
                   : "bg-[#ECECDC] border-[#D4D4C4]",
@@ -539,7 +557,7 @@ function IndonesianGovCard({
   return (
     <div
       className={cn(
-        "flex flex-col justify-between rounded-[3px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] p-3 shadow-card transition-all duration-300",
+        "flex flex-col justify-between rounded-[9px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] p-3 shadow-card transition-all duration-300",
         className,
       )}
     >
@@ -553,7 +571,7 @@ function IndonesianGovCard({
       </div>
 
       {/* Abstract Village Average Graph */}
-      <div className="flex items-end justify-between gap-3 h-7 px-2 py-0.5 bg-[#FAF9F5] rounded-[2px] border border-[#ECECDC]">
+      <div className="flex items-end justify-between gap-3 h-7 px-2 py-0.5 bg-[#FAF9F5] rounded-[6px] border border-[#ECECDC]">
         {heights.map((h, i) => (
           <div key={i} className="flex-1 flex flex-col items-center h-full justify-end">
             <div className="relative w-full h-5 rounded-[1px] bg-[#ECECDC] overflow-hidden flex items-end">
@@ -579,24 +597,19 @@ function IndonesianGovCard({
 
 /* ------------------------------------------------------------------ */
 
-const caption = <p className={stepTitle}>Mapping sanitation, household by household</p>;
-const subcaption = (
-  <p className={`${stepNote} text-[#351E1C]`}>
-    Door-to-door Safe Water Gardens surveys feed a shared map of village progress.
-  </p>
-);
-
 export function SwgSurveyDiagram() {
+  const { ref, shouldAnimate } = useInView(0.2);
   const [activeNode, setActiveNode] = useState<number>(0);
 
-  // Auto-cycle every 6 seconds; resets whenever activeNode changes (manual click or timer advance)
+  // Auto-cycle every 6 seconds while visible in viewport
   useEffect(() => {
+    if (!shouldAnimate) return;
     const timer = setTimeout(() => {
       setActiveNode((prev) => (prev + 1) % 4);
     }, 6000);
 
     return () => clearTimeout(timer);
-  }, [activeNode]);
+  }, [activeNode, shouldAnimate]);
 
   const handleSelectNode = (idx: number) => {
     setActiveNode(idx);
@@ -624,6 +637,7 @@ export function SwgSurveyDiagram() {
 
   return (
     <DiagramFrame
+      containerRef={ref}
       label="Household survey data from Safe Water Gardens is mapped and shared with SWG Operations and the Indonesian Ministry"
       desktop={
         <div className="relative flex h-[480px] w-[960px] items-center justify-between p-12 select-none">
@@ -717,20 +731,116 @@ export function SwgSurveyDiagram() {
         </div>
       }
       mobile={
-        <div className="flex flex-col items-center gap-2">
-          <IntakeCard className="w-full max-w-[220px]" />
-          <DownArrow />
-          <div className="origin-center scale-[0.85]">
-            <MapOrb activeNode={activeNode} onSelectNode={handleSelectNode} />
+        <div className="mx-auto flex w-full max-w-[360px] flex-col items-center gap-3 select-none">
+          {/* Responsive Kampung map (no awkward CSS scale gap, 44×44 tappable pins) */}
+          <div className="relative aspect-square w-full max-w-[264px]">
+            <div
+              className="absolute inset-0 bg-[#F5F4ED]"
+              style={{
+                WebkitMaskImage: "radial-gradient(circle at center, #000 0%, #000 54%, transparent 72%)",
+                maskImage: "radial-gradient(circle at center, #000 0%, #000 54%, transparent 72%)",
+              }}
+            >
+              <KampungMap activeNode={activeNode} onSelectNode={handleSelectNode} />
+            </div>
           </div>
-          <DownArrow />
-          <div className="flex w-full max-w-[280px] flex-col gap-4">
-            <SwgOperationsCard activeNode={activeNode} className="min-h-[140px]" />
-            <IndonesianGovCard activeNode={activeNode} className="min-h-[140px]" />
+
+          {/* Tappable household pills so visitors can step through homes easily */}
+          <div className="grid w-full grid-cols-4 gap-1.5">
+            {HOUSEHOLDS.map((h, idx) => {
+              const isCurrent = idx === activeNode;
+              const isSurveyed = idx <= activeNode;
+              return (
+                <button
+                  key={h.id}
+                  type="button"
+                  onClick={() => handleSelectNode(idx)}
+                  aria-pressed={isCurrent}
+                  className={cn(
+                    "flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border px-2 py-1 font-mono text-[10.5px] font-semibold transition-all duration-200",
+                    isCurrent
+                      ? "border-[#351E1C]/25 bg-[#F5F4ED] text-[#351E1C] shadow-sm"
+                      : "border-transparent bg-[#F5F4ED]/65 text-[#733635]",
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "size-2 rounded-[1.5px] border",
+                      isSurveyed
+                        ? "border-[#351E1C] bg-[#FF6037]"
+                        : "border-[#733635]/50 bg-[#ECECDC]",
+                    )}
+                  />
+                  <span>0{idx + 1}</span>
+                </button>
+              );
+            })}
           </div>
-          <div className="mt-6 flex flex-col gap-1">
-            {caption}
-            {subcaption}
+
+          {/* Live household inspection readout tucked cleanly below the map */}
+          <div className="flex w-full items-center justify-between gap-4 rounded-[9px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] px-3.5 py-3 shadow-card">
+            <div className="min-w-0 flex-1">
+              <span className="font-mono text-[10px] font-semibold tracking-wider text-[#733635] uppercase">
+                {HOUSEHOLDS[activeNode].id}
+              </span>
+              <p className="mt-0.5 font-display text-[13.5px] leading-tight font-bold text-[#351E1C]">
+                {HOUSEHOLDS[activeNode].title}
+              </p>
+            </div>
+            <div className="w-[120px] shrink-0">
+              {activeNode === 0 && <WaterQualityBars />}
+              {activeNode === 1 && <SteppedSparkline />}
+              {activeNode === 2 && <SanitationBars />}
+              {activeNode === 3 && <MaintenanceProgressBars />}
+            </div>
+          </div>
+
+          {/* Compact 2-column live stakeholder outputs */}
+          <div className="grid w-full grid-cols-2 gap-2.5">
+            <div className="flex flex-col justify-between gap-2 rounded-[9px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] p-3 shadow-card">
+              <div>
+                <p className="font-display text-[12px] leading-tight font-bold text-[#351E1C]">
+                  SWG Operations
+                </p>
+                <span className="font-body text-[10px] text-[#733635]">Households onboarded</span>
+              </div>
+              <div className="flex items-center gap-1">
+                {Array.from({ length: 8 }).map((_, i) => (
+                  <span
+                    key={i}
+                    className={cn(
+                      "h-3 flex-1 rounded-[1.5px] border transition-all duration-400",
+                      i <= activeNode
+                        ? "border-[#351E1C] bg-[#FF6037]"
+                        : "border-[#D4D4C4] bg-[#ECECDC]",
+                    )}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between gap-2 rounded-[9px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] p-3 shadow-card">
+              <div>
+                <p className="font-display text-[12px] leading-tight font-bold text-[#351E1C]">
+                  Ministry / Gov
+                </p>
+                <span className="font-body text-[10px] text-[#733635]">Regional water quality</span>
+              </div>
+              <div className="flex h-7 items-end justify-between gap-2 rounded-[6px] border border-[#ECECDC] bg-[#FAF9F5] px-2 py-0.5">
+                {VILLAGE_AVERAGE_HEIGHTS[activeNode].map((h, i) => (
+                  <div key={i} className="flex h-5 flex-1 items-end overflow-hidden rounded-[1px] bg-[#ECECDC]">
+                    <div
+                      className={cn(
+                        "w-full rounded-[1px] transition-all duration-700 ease-out",
+                        i % 2 === 0 ? "bg-[#A0C9CB]" : "bg-[#351E1C]",
+                      )}
+                      style={{ height: `${h}%` }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       }

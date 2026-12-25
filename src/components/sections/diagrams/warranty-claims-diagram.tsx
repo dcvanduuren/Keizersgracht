@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
+import { useInView } from "@/lib/use-in-view";
 import { DiagramFrame } from "./diagram-frame";
 
 /**
@@ -55,14 +56,14 @@ const FINAL_CYCLE_MS = 5050;
 
 const CURSOR_POS: Record<number, { left: string; top: number; opacity: number }> = {
   [STEP.enter]: { left: "10%", top: 38, opacity: 0.85 },
-  [STEP.move1]: { left: "30%", top: 85, opacity: 1 },
-  [STEP.fill1]: { left: "30%", top: 85, opacity: 1 },
-  [STEP.move2]: { left: "62%", top: 131, opacity: 1 },
-  [STEP.fill2]: { left: "62%", top: 131, opacity: 1 },
-  [STEP.move3]: { left: "40%", top: 177, opacity: 1 },
-  [STEP.fill3]: { left: "40%", top: 177, opacity: 1 },
-  [STEP.moveSubmit]: { left: "21%", top: 220, opacity: 1 },
-  [STEP.submitted]: { left: "21%", top: 220, opacity: 1 },
+  [STEP.move1]: { left: "30%", top: 87, opacity: 1 },
+  [STEP.fill1]: { left: "30%", top: 87, opacity: 1 },
+  [STEP.move2]: { left: "62%", top: 135, opacity: 1 },
+  [STEP.fill2]: { left: "62%", top: 135, opacity: 1 },
+  [STEP.move3]: { left: "40%", top: 183, opacity: 1 },
+  [STEP.fill3]: { left: "40%", top: 183, opacity: 1 },
+  [STEP.moveSubmit]: { left: "21%", top: 226, opacity: 1 },
+  [STEP.submitted]: { left: "21%", top: 226, opacity: 1 },
 };
 
 const PROGRESS_PCT: Record<number, number> = {
@@ -77,7 +78,7 @@ const PROGRESS_PCT: Record<number, number> = {
   [STEP.submitted]: 100,
 };
 
-const cardSurface = "relative flex flex-col rounded-[3px] border-[1.5px] bg-[#F5F4ED] shadow-card";
+const cardSurface = "relative flex flex-col rounded-[9px] border-[1.5px] bg-[#F5F4ED] shadow-card";
 const card = cn(cardSurface, "border-[#ECECDC]");
 const focusRing =
   "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#351E1C]";
@@ -132,7 +133,7 @@ function RepairSlip({
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 translate-x-1.5 -translate-y-1.5 rounded-[3px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED]"
+        className="pointer-events-none absolute inset-0 translate-x-1.5 -translate-y-1.5 rounded-[9px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED]"
       />
       <span
         key={active}
@@ -142,7 +143,7 @@ function RepairSlip({
           syncing ? "border-[#A0C9CB]" : "border-[#ECECDC]",
         )}
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-[2px] bg-[#ECECDC]/65">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-[6px] bg-[#ECECDC]/65">
           <BikeSchematic dot={repair.dot} />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -209,9 +210,9 @@ function PortalCard({
         )}
       >
         <div aria-hidden className="flex items-center gap-1.5">
-          <span className="size-1.5 rounded-[2px] bg-[#ECECDC]" />
-          <span className="size-1.5 rounded-[2px] bg-[#ECECDC]" />
-          <span className="size-1.5 rounded-[2px] bg-[#A0C9CB]" />
+          <span className="size-1.5 rounded-full bg-[#ECECDC]" />
+          <span className="size-1.5 rounded-full bg-[#ECECDC]" />
+          <span className="size-1.5 rounded-full bg-[#A0C9CB]" />
         </div>
         <span className="font-body text-[9px] leading-none font-semibold tracking-[0.12em] text-[#733635] uppercase">
           Supplier Portal
@@ -251,14 +252,16 @@ function PortalCard({
         </span>
       </div>
 
-      {/* Form body: 3 abstract tracks + Submit CTA */}
+      {/* Form body: 3 clean labeled fields + Submit CTA */}
       <div className="flex flex-col gap-[10px] px-4 pt-[12px] pb-4">
         {/* Field 1 */}
-        <div className="flex h-[36px] flex-col">
-          <span aria-hidden className="mb-[6px] block h-[4px] w-[46px] rounded-[1px] bg-[#733635]/30" />
+        <div className="flex h-[38px] flex-col justify-between">
+          <span className="font-body text-[8px] leading-none font-semibold tracking-[0.08em] text-[#733635]/80 uppercase">
+            Part
+          </span>
           <div
             className={cn(
-              "flex h-[26px] items-center rounded-[2px] border px-2.5 transition-colors duration-150",
+              "flex h-[26px] items-center rounded-[6px] border px-2.5 transition-colors duration-150",
               field1Active
                 ? "border-[#A0C9CB] bg-[#A0C9CB]/10"
                 : "border-[#ECECDC] bg-[#FAF9F5]",
@@ -283,11 +286,13 @@ function PortalCard({
         </div>
 
         {/* Field 2 (Dropdown style) */}
-        <div className="flex h-[36px] flex-col">
-          <span aria-hidden className="mb-[6px] block h-[4px] w-[58px] rounded-[1px] bg-[#733635]/30" />
+        <div className="flex h-[38px] flex-col justify-between">
+          <span className="font-body text-[8px] leading-none font-semibold tracking-[0.08em] text-[#733635]/80 uppercase">
+            Issue
+          </span>
           <div
             className={cn(
-              "flex h-[26px] items-center justify-between gap-2 rounded-[2px] border px-2.5 transition-colors duration-150",
+              "flex h-[26px] items-center justify-between gap-2 rounded-[6px] border px-2.5 transition-colors duration-150",
               field2Active
                 ? "border-[#A0C9CB] bg-[#A0C9CB]/10"
                 : "border-[#ECECDC] bg-[#FAF9F5]",
@@ -324,11 +329,13 @@ function PortalCard({
         </div>
 
         {/* Field 3 */}
-        <div className="flex h-[36px] flex-col">
-          <span aria-hidden className="mb-[6px] block h-[4px] w-[38px] rounded-[1px] bg-[#733635]/30" />
+        <div className="flex h-[38px] flex-col justify-between">
+          <span className="font-body text-[8px] leading-none font-semibold tracking-[0.08em] text-[#733635]/80 uppercase">
+            Ref #
+          </span>
           <div
             className={cn(
-              "flex h-[26px] items-center rounded-[2px] border px-2.5 transition-colors duration-150",
+              "flex h-[26px] items-center rounded-[6px] border px-2.5 transition-colors duration-150",
               field3Active
                 ? "border-[#A0C9CB] bg-[#A0C9CB]/10"
                 : "border-[#ECECDC] bg-[#FAF9F5]",
@@ -357,7 +364,7 @@ function PortalCard({
           <div
             key={isSubmitted ? "claimed" : "submit"}
             className={cn(
-              "flex h-[28px] w-[108px] items-center justify-center gap-1.5 rounded-[2px] font-body text-[10px] leading-none font-semibold tracking-[0.08em] uppercase transition-colors duration-200",
+              "flex h-[28px] w-[108px] items-center justify-center gap-1.5 rounded-[6px] font-body text-[10px] leading-none font-semibold tracking-[0.08em] uppercase transition-colors duration-200",
               isSubmitted
                 ? "anim-claim-pop bg-[#FF6037] text-[#F5F4ED]"
                 : "bg-[#351E1C] text-[#F5F4ED]",
@@ -422,7 +429,7 @@ function PortalCard({
               strokeLinejoin="round"
             />
           </svg>
-          <span className="absolute top-[12px] left-[11px] inline-flex items-center gap-1 rounded-[2px] border border-[#351E1C] bg-[#A0C9CB] px-1.5 py-[2px] shadow-sm">
+          <span className="absolute top-[12px] left-[11px] inline-flex items-center gap-1 rounded-[6px] border border-[#351E1C] bg-[#A0C9CB] px-1.5 py-[2px] shadow-sm">
             <span className="size-1 rounded-[1px] bg-[#351E1C]" />
             <span className="font-body text-[8px] leading-none font-bold tracking-[0.1em] text-[#351E1C] uppercase">
               AUTO
@@ -439,18 +446,27 @@ function ClaimsCard({
   completedCount,
   latestIndex,
   onSelect,
+  mobile = false,
   className,
 }: {
   completedCount: number;
   latestIndex: number | null;
   onSelect: (index: number) => void;
+  mobile?: boolean;
   className?: string;
 }) {
   return (
     <div className={cn(card, "gap-2 p-3", className)}>
-      <p className="font-display text-[12px] leading-tight font-bold text-[#351E1C]">
-        Claims filed
-      </p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-display text-[12px] leading-tight font-bold text-[#351E1C]">
+          Claims filed
+        </p>
+        {mobile && (
+          <p className="font-body text-[10px] leading-tight text-[#733635]">
+            Filed automatically
+          </p>
+        )}
+      </div>
       <div className="flex gap-1.5">
         {REPAIRS.map((repair, i) => {
           const isFilled = i < completedCount;
@@ -462,30 +478,39 @@ function ClaimsCard({
               onClick={() => onSelect(i)}
               aria-label={`Jump to claim ${i + 1}: ${repair.part}`}
               className={cn(
-                "h-3.5 flex-1 cursor-pointer rounded-[2px] border transition-colors duration-250",
+                "flex-1 cursor-pointer border transition-colors duration-250",
+                mobile
+                  ? "inline-flex min-h-[40px] items-center justify-center rounded-[6px] font-mono text-[10.5px] font-semibold"
+                  : "h-3.5 rounded-[4px]",
                 isFilled
-                  ? "border-[#351E1C] bg-[#FF6037]"
-                  : "border-[#DCDAC8] bg-[#ECECDC] hover:border-[#733635]",
+                  ? "border-[#351E1C] bg-[#FF6037] text-[#F5F4ED]"
+                  : "border-[#DCDAC8] bg-[#ECECDC] text-[#733635] hover:border-[#733635]",
                 isLatest && "anim-claim-pop",
                 focusRing,
               )}
-            />
+            >
+              {mobile ? repair.id : null}
+            </button>
           );
         })}
       </div>
-      <p className="font-body text-[10px] leading-tight text-[#733635]">
-        Filed automatically
-      </p>
+      {!mobile && (
+        <p className="font-body text-[10px] leading-tight text-[#733635]">
+          Filed automatically
+        </p>
+      )}
     </div>
   );
 }
 
 export function WarrantyClaimsDiagram() {
+  const { ref, shouldAnimate } = useInView(0.2);
   const [active, setActive] = useState(0);
   const [step, setStep] = useState<number>(STEP.enter);
   const [run, setRun] = useState(0);
 
   useEffect(() => {
+    if (!shouldAnimate) return;
     const isLast = active === REPAIRS.length - 1;
     const cycleEnd = isLast ? FINAL_CYCLE_MS : CYCLE_MS;
 
@@ -498,7 +523,7 @@ export function WarrantyClaimsDiagram() {
     );
 
     return () => timers.forEach(clearTimeout);
-  }, [active, run]);
+  }, [active, run, shouldAnimate]);
 
   const jump = (i: number) => {
     setActive(i);
@@ -515,6 +540,7 @@ export function WarrantyClaimsDiagram() {
 
   return (
     <DiagramFrame
+      containerRef={ref}
       label="An automated cursor fills a supplier warranty form from each repair ticket and files the reimbursement claim"
       desktop={
         <div className="flex h-full w-full items-center justify-center bg-transparent select-none">
@@ -536,26 +562,27 @@ export function WarrantyClaimsDiagram() {
               completedCount={completedCount}
               latestIndex={latestIndex}
               onSelect={jump}
-              className="absolute top-[254px] left-[396px] z-20 w-[176px]"
+              className="absolute top-[260px] left-[396px] z-20 w-[176px]"
             />
           </div>
         </div>
       }
       mobile={
-        <div className="mx-auto flex w-full max-w-[328px] flex-col items-center gap-3 bg-transparent select-none">
+        <div className="mx-auto flex w-full max-w-[360px] flex-col items-stretch gap-3 bg-transparent select-none">
           <RepairSlip
             active={active}
             claimed={claimed}
             syncing={syncing}
             onNext={next}
-            className="w-[200px] self-start"
+            className="w-full"
           />
           <PortalCard repair={repair} step={step} overlapped={false} className="w-full" />
           <ClaimsCard
             completedCount={completedCount}
             latestIndex={latestIndex}
             onSelect={jump}
-            className="w-[200px] self-end"
+            mobile
+            className="w-full"
           />
         </div>
       }

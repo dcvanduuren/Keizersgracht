@@ -19,12 +19,12 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "admin-drafts",
-    eyebrow: "01 — Customer automation",
+    eyebrow: "01 · AI automations",
     eyebrowTone: "coral",
     title: "Turning customer messages into ready-to-send replies.",
     description:
-      "We build custom AI agents for companies that automate their inbound client communications. Whether inquiries arrive via email, WhatsApp, or web forms, our agents handle the admin legwork—analyzing intent, cross-checking live schedules and pricing rules, and preparing accurate drafts for your team to review and send in one click.",
-    descriptionClassName: "text-taupe",
+      "We build custom AI agents for companies that automate their inbound client communications. Whether inquiries arrive via email, WhatsApp, or web forms, our agents handle the admin legwork, analyzing intent, cross-checking live schedules and pricing rules, and preparing accurate drafts for your team to review and send in one click.",
+    descriptionClassName: "text-terracotta",
     gradientClassName: "bg-gradient-coral",
     tags: (
       <>
@@ -36,7 +36,7 @@ export const projects: Project[] = [
   },
   {
     id: "clean-water",
-    eyebrow: "02 — Custom software development",
+    eyebrow: "02 · Internal apps",
     eyebrowTone: "terracotta",
     title: "Measuring sanitation impact across rural Indonesia.",
     description:
@@ -53,11 +53,11 @@ export const projects: Project[] = [
   },
   {
     id: "price-tool",
-    eyebrow: "03 — Process automation",
+    eyebrow: "03 · Operations automation",
     eyebrowTone: "terracotta",
     title: "Eliminating manual warranty forms for e-bike workshops.",
     description:
-      "When suppliers lack an API, mechanics and admin staff end up spending hours copy-pasting repair logs into external brand portals to order replacement parts and claim warranty payouts. For Just Ride On, we automated the entire form-filling workflow—turning completed workshop tickets into submitted supplier claims and reimbursements automatically.",
+      "When suppliers lack an API, mechanics and admin staff end up spending hours copy-pasting repair logs into external brand portals to order replacement parts and claim warranty payouts. For Just Ride On, we automated the entire form-filling workflow, turning completed workshop tickets into submitted supplier claims and reimbursements automatically.",
     descriptionClassName: "text-terracotta",
     gradientClassName: "bg-gradient-stone",
     tags: (

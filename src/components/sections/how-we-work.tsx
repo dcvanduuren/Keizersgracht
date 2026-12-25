@@ -9,134 +9,130 @@ import { cn } from "@/lib/cn";
 export function HowWeWork() {
   const [activeStep, setActiveStep] = useState<string>("01");
   const activeIndex = principles.findIndex((p) => p.number === activeStep);
+  const totalSteps = String(principles.length).padStart(2, "0");
 
   return (
-    <section className="bg-gradient-coral">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 md:px-10 md:py-24 xl:py-28 lg:grid-cols-[1fr_minmax(0,420px)] xl:grid-cols-[1fr_420px] xl:gap-20 xl:px-16">
-        {/* Intro Block: on mobile top (order-1), on desktop right side (lg:order-2) & sticky */}
-        <div className="order-1 flex flex-col gap-6 lg:order-2 lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow tone="coral">Why we started</Eyebrow>
-          <SectionHeading>Software built around your team, not the other way around.</SectionHeading>
-          <p className="font-body text-body leading-body text-terracotta">
-            Traditional consultancies sell long slide decks and six-month discovery phases. We build practical
-            software and data tools directly with the people using them — fast, focused, and without the corporate
-            overhead.
+    <section id="how-we-work" className="bg-section-coral">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-16 md:gap-14 md:px-12 md:py-32 lg:grid-cols-[minmax(0,440px)_1fr] lg:gap-20 lg:px-16 xl:gap-28 xl:px-20 xl:py-36">
+        {/* Left column: Sticky left-aligned intro */}
+        <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow tone="coral">How we work</Eyebrow>
+          <SectionHeading>Practical software, built directly with your team.</SectionHeading>
+          <p className="max-w-[420px] font-body text-body leading-body text-terracotta">
+            Traditional consultancies sell long slide decks and six-month discovery phases. We work
+            directly with the people using the tools, keeping things fast, focused, and free of
+            corporate overhead.
           </p>
         </div>
 
-        {/* Timeline Block: on mobile bottom (order-2), on desktop left side (lg:order-1) */}
-        <div className="order-2 flex flex-col gap-8 lg:order-1">
-          <div className="flex items-center justify-between">
-            <Eyebrow>How we work</Eyebrow>
+        {/* Right column: Simplified 4-step vertical timeline without duplicate eyebrow or repeated step tags */}
+        <div className="flex flex-col gap-6">
+          <div className="flex items-center justify-end">
             <span className="font-body text-label font-semibold tracking-wide text-terracotta uppercase">
-              Phase {activeStep} of 06
+              Step {activeStep} of {totalSteps}
             </span>
           </div>
 
           <div className="relative flex flex-col">
-            {/* Continuous timeline track line with embedded progress fill */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-[6px] top-[34px] sm:top-[38px] bottom-[34px] sm:bottom-[38px] w-[1.5px] bg-espresso/15"
-            >
-              <div
-                className="w-full bg-coral transition-all duration-500 ease-in-out"
-                style={{
-                  height: `${(Math.max(0, activeIndex) / (principles.length - 1)) * 100}%`,
-                }}
-              />
-            </div>
-
             {principles.map((principle, index) => {
               const isActive = activeStep === principle.number;
               const isPast = index < activeIndex;
               const nextPrinciple = principles[index + 1];
 
               return (
-                <div
-                  key={principle.number}
-                  className="group relative border-b border-border-hairline/50 py-6 sm:py-7 pl-8 transition-colors duration-200 last:border-b-0"
-                >
-                  {/* Timeline node marker on the line (clean, no bubble) */}
+                <div key={principle.number} className="group relative py-5 pl-9 sm:py-6">
+                  {/* Spine segments: start cleanly on Node 01 and terminate cleanly on the last node */}
+                  {index > 0 && (
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "pointer-events-none absolute top-0 left-[6px] h-[30px] w-[1.5px] -translate-x-1/2 transition-colors duration-300 sm:h-[34px]",
+                        index <= activeIndex ? "bg-coral" : "bg-espresso/15",
+                      )}
+                    />
+                  )}
+                  {index < principles.length - 1 && (
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "pointer-events-none absolute top-[30px] bottom-0 left-[6px] w-[1.5px] -translate-x-1/2 transition-colors duration-300 sm:top-[34px]",
+                        index < activeIndex ? "bg-coral" : "bg-espresso/15",
+                      )}
+                    />
+                  )}
+
+                  {/* Timeline node marker */}
                   <span
                     aria-hidden
                     className={cn(
-                      "absolute left-[6.75px] top-[34px] sm:top-[38px] -translate-x-1/2 -translate-y-1/2 rounded-[2px] transition-all duration-300",
+                      "pointer-events-none absolute top-[30px] left-[6px] z-10 -translate-x-1/2 -translate-y-1/2 rounded-[3px] transition-all duration-300 sm:top-[34px]",
                       isActive
                         ? "size-2.5 bg-coral"
                         : isPast
                         ? "size-2 bg-coral/80"
-                        : "size-2 bg-espresso/25 group-hover:bg-terracotta"
+                        : "size-2 bg-espresso/25 group-hover:bg-terracotta",
                     )}
                   />
 
-                  {/* Step Header */}
+                  {/* Single clean step row: numeral + title + toggle */}
                   <button
                     type="button"
                     onClick={() => setActiveStep(principle.number)}
                     aria-expanded={isActive}
-                    className="flex w-full items-start justify-between gap-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
                   >
-                    <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3.5">
-                      {/* Typographic numeral */}
+                    <div className="flex items-baseline gap-3.5">
                       <span
                         className={cn(
-                          "font-display text-[15px] font-bold tracking-brand transition-colors duration-200",
+                          "shrink-0 font-display text-[14px] font-bold tracking-brand transition-colors duration-200",
                           isActive
                             ? "text-coral"
                             : isPast
                             ? "text-terracotta"
-                            : "text-terracotta/60 group-hover:text-espresso"
+                            : "text-terracotta/60 group-hover:text-espresso",
                         )}
                       >
                         {principle.number}
                       </span>
                       <h3
                         className={cn(
-                          "font-display text-[17px] font-bold tracking-principle transition-colors duration-200",
-                          isActive ? "text-espresso" : "text-espresso/85 group-hover:text-espresso"
+                          "font-display text-[18px] leading-snug font-bold tracking-principle transition-colors duration-200",
+                          isActive
+                            ? "text-espresso"
+                            : "text-espresso/85 group-hover:text-espresso",
                         )}
                       >
                         {principle.title}
                       </h3>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2 pt-0.5">
-                      <span
-                        className={cn(
-                          "rounded-[2px] px-2.5 py-0.5 font-body text-micro font-semibold uppercase tracking-wider transition-colors",
-                          isActive
-                            ? "bg-sand font-bold text-espresso"
-                            : "bg-sand/60 text-terracotta group-hover:bg-sand group-hover:text-espresso"
-                        )}
-                      >
-                        {principle.tag}
-                      </span>
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "inline-block font-mono text-base font-light leading-none transition-transform duration-200",
-                          isActive ? "rotate-45 text-coral" : "text-terracotta/40 group-hover:text-espresso"
-                        )}
-                      >
-                        +
-                      </span>
-                    </div>
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "inline-block shrink-0 font-mono text-base leading-none font-light transition-transform duration-200",
+                        isActive
+                          ? "rotate-45 text-coral"
+                          : "text-terracotta/45 group-hover:text-espresso",
+                      )}
+                    >
+                      +
+                    </span>
                   </button>
 
-                  {/* Collapsible Content: Expands naturally without any box/bubble */}
+                  {/* Smooth collapsible explanation */}
                   <div
                     className={cn(
                       "grid transition-all duration-300 ease-in-out",
-                      isActive ? "grid-rows-[1fr] opacity-100 pt-3.5 pb-1" : "grid-rows-[0fr] opacity-0"
+                      isActive
+                        ? "grid-rows-[1fr] pt-3 pb-1 opacity-100"
+                        : "grid-rows-[0fr] opacity-0",
                     )}
                   >
-                    <div className="overflow-hidden pl-7 sm:pl-8">
-                      <p className="max-w-[640px] font-body text-body-sm leading-[1.75] text-terracotta">
+                    <div className="overflow-hidden pl-8">
+                      <p className="max-w-[520px] font-body text-body-sm leading-[1.75] text-terracotta">
                         {principle.body}
                       </p>
 
-                      {/* Cadence progression button */}
                       {nextPrinciple && (
                         <button
                           type="button"
@@ -144,9 +140,9 @@ export function HowWeWork() {
                             e.stopPropagation();
                             setActiveStep(nextPrinciple.number);
                           }}
-                          className="mt-4 inline-flex items-center gap-1.5 font-body text-label font-bold tracking-button text-coral uppercase transition-all hover:translate-y-0.5 hover:text-espresso"
+                          className="mt-2 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 font-body text-label font-bold tracking-button text-coral uppercase transition-all hover:translate-y-0.5 hover:text-espresso md:mt-4 md:min-h-0"
                         >
-                          Continue to Step {nextPrinciple.number}: {nextPrinciple.title}
+                          Next step
                           <span aria-hidden>↓</span>
                         </button>
                       )}

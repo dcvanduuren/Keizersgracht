@@ -43,10 +43,10 @@ export function ContactForm() {
 
       form.reset();
       setStatus("success");
-      setFeedback("Message received — we'll get back to you within one business day.");
+      setFeedback("Message received. We'll get back to you within one business day.");
     } catch {
       setStatus("error");
-      setFeedback("Network error — please try again in a moment.");
+      setFeedback("Network error. Please try again in a moment.");
     }
   }
 
@@ -56,7 +56,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       suppressHydrationWarning
-      className="flex w-full flex-col gap-5 rounded-[3px] bg-sand/60 p-6 shadow-card backdrop-blur-sm sm:p-8"
+      className="flex w-full flex-col gap-4 rounded-[6px] border border-border-hairline bg-canvas/78 p-4 shadow-[0_10px_28px_rgba(53,30,28,0.06)] backdrop-blur-sm sm:p-8"
     >
       {/* Honeypot field to filter automated spam */}
       <div aria-hidden className="hidden">
@@ -77,7 +77,7 @@ export function ContactForm() {
           autoComplete="email"
           placeholder="you@company.com"
           suppressHydrationWarning
-          className="w-full rounded-[3px] border border-border-subtle bg-canvas px-6 py-4 font-body text-body text-espresso placeholder:text-taupe focus-visible:border-espresso focus-visible:outline-none disabled:opacity-60"
+          className="w-full rounded-[6px] border border-border-subtle bg-canvas px-4 py-3.5 font-body text-body text-espresso placeholder:text-taupe focus-visible:border-espresso focus-visible:outline-none disabled:opacity-60 sm:px-6 sm:py-4"
         />
       </div>
 
@@ -91,13 +91,13 @@ export function ContactForm() {
           required
           minLength={5}
           disabled={isSubmitting}
-          placeholder="A quick note about the workflow, the bottleneck, or what you'd like to build."
+          placeholder="Tell us briefly what you're thinking about."
           suppressHydrationWarning
-          className="h-40 w-full resize-none rounded-[3px] border border-border-subtle bg-canvas px-5 py-4 font-body text-body-sm leading-[1.65] text-espresso placeholder:text-taupe focus-visible:border-espresso focus-visible:outline-none disabled:opacity-60"
+          className="h-28 w-full resize-none rounded-[6px] border border-border-subtle bg-canvas px-4 py-3.5 font-body text-body-sm leading-[1.65] text-espresso placeholder:text-taupe focus-visible:border-espresso focus-visible:outline-none disabled:opacity-60 sm:px-5"
         />
       </div>
 
-      <Button type="submit" disabled={isSubmitting} className="self-start disabled:pointer-events-none disabled:opacity-60">
+      <Button type="submit" disabled={isSubmitting} className="w-full disabled:pointer-events-none disabled:opacity-60 sm:w-auto sm:self-start">
         {isSubmitting ? "Sending..." : "Send message"}
       </Button>
 

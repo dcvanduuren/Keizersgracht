@@ -33,7 +33,7 @@ function Track({ clone = false }: { clone?: boolean }) {
             rel="noopener noreferrer"
             tabIndex={clone || idx >= logos.length ? -1 : undefined}
             aria-hidden={!clone && idx >= logos.length ? true : undefined}
-            className="relative block opacity-55 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100"
+            className="relative block opacity-75 contrast-110 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100"
             style={{ aspectRatio: `${logo.w} / ${logo.h}` }}
           >
             <Image
@@ -52,7 +52,7 @@ function Track({ clone = false }: { clone?: boolean }) {
 
 export function LogoBanner() {
   return (
-    <div className="relative mx-auto w-full max-w-[1440px] overflow-hidden px-4 pt-6 pb-12 md:px-8 lg:pt-11 lg:pb-[43px]">
+    <div className="relative mx-auto w-full max-w-[1400px] overflow-hidden px-5 pt-2 pb-12 md:px-12 md:pt-8 md:pb-16 lg:px-16 lg:pt-12 lg:pb-20 xl:px-20">
       {/* Edge gradient mask: fades out into an invisible line on left and in from right */}
       <div className="mask-marquee w-full overflow-hidden">
         <div className="animate-marquee flex w-max items-center">

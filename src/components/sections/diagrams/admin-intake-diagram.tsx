@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
-import { DownArrow } from "./parts";
+import { useInView } from "@/lib/use-in-view";
 import { DiagramFrame } from "./diagram-frame";
 
 /* ------------------------------------------------------------------ */
@@ -13,7 +13,7 @@ export type Mode = 0 | 1 | 2;
 export type Phase = "input" | "routing" | "drafting";
 
 const CARD_BASE =
-  "flex flex-col justify-between rounded-[3px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] shadow-card";
+  "flex flex-col justify-between rounded-[9px] border-[1.5px] border-[#ECECDC] bg-[#F5F4ED] shadow-card";
 
 /* ------------------------------------------------------------------ */
 /* Minimal Icons (1.5px Stroke)                                       */
@@ -75,7 +75,7 @@ const REQUEST_MODES = [
   {
     header: (
       <>
-        <div className="flex h-7 w-7 items-center justify-center rounded-[2px] bg-[#ECECDC]/60">
+        <div className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#ECECDC]/60">
           <ClipboardIcon />
         </div>
         <span className="font-body text-[9px] font-semibold tracking-wider text-[#733635] uppercase">
@@ -108,7 +108,7 @@ function RequestFace({ mode, className }: { mode: Mode; className?: string }) {
       </div>
 
       {/* Single Clear Question Bubble */}
-      <div className="rounded-[2px] bg-[#ECECDC]/45 p-2">
+      <div className="rounded-[6px] bg-[#ECECDC]/45 p-2">
         <p className="font-body text-[11px] leading-snug font-medium text-[#351E1C]">
           &ldquo;{req.question}&rdquo;
         </p>
@@ -195,8 +195,8 @@ function CompactRoutingCard({
       {/* 4-Row Checklist */}
       <div className="flex flex-col gap-1.5">
         {/* Row 1: Permanent Knowledge base */}
-        <div className="flex items-center gap-2 rounded-[2px] border border-[#ECECDC]/80 bg-[#ECECDC]/60 px-2 py-1.5">
-          <span className="flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-[2px] border border-[#351E1C] bg-[#351E1C]">
+        <div className="flex items-center gap-2 rounded-[6px] border border-[#ECECDC]/80 bg-[#ECECDC]/60 px-2 py-1.5">
+          <span className="flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-[3px] border border-[#351E1C] bg-[#351E1C]">
             <svg width="6" height="5" viewBox="0 0 6 5" fill="none" aria-hidden>
               <path
                 d="M1 2.5L2.5 4L5 1"
@@ -225,7 +225,7 @@ function CompactRoutingCard({
               type="button"
               onClick={() => onSelect(r.mode)}
               className={cn(
-                "flex items-center gap-2 rounded-[2px] px-2 py-1.5 text-left outline-none transition-all duration-300",
+                "flex items-center gap-2 rounded-[6px] px-2 py-1.5 text-left outline-none transition-all duration-300",
                 isActive
                   ? "border border-[#A0C9CB] bg-[#A0C9CB]/25 opacity-100 shadow-sm"
                   : "border border-[#C8C2B6]/50 opacity-75 hover:border-[#733635]/40 hover:opacity-100",
@@ -234,7 +234,7 @@ function CompactRoutingCard({
               {/* 10x10px Checkbox */}
               <span
                 className={cn(
-                  "flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-[2px] border transition-all duration-200",
+                  "flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-[3px] border transition-all duration-200",
                   isActive
                     ? "border-[#351E1C] bg-[#351E1C]"
                     : "border-[#ECECDC] bg-[#ECECDC]",
@@ -346,7 +346,7 @@ function CompactDraftCard({
       </div>
 
       {/* Inner Draft Box with Typewritten Reply */}
-      <div className="flex flex-col justify-start rounded-[2px] bg-[#ECECDC]/40 p-2 min-h-[58px]">
+      <div className="flex flex-col justify-start rounded-[6px] bg-[#ECECDC]/40 p-2 min-h-[58px]">
         {phase === "drafting" ? (
           <p className="font-body text-[10.5px] leading-[14px] font-medium text-[#351E1C]">
             <span>{currentReply.slice(0, typedChars)}</span>
@@ -374,7 +374,7 @@ function CompactDraftCard({
             }
           }}
           className={cn(
-            "cursor-pointer rounded-[2px] px-2.5 py-1 font-body text-[10px] leading-none font-semibold uppercase tracking-wider text-[#F5F4ED] transition-all duration-200",
+            "cursor-pointer rounded-[6px] px-2.5 py-1 font-body text-[10px] leading-none font-semibold uppercase tracking-wider text-[#F5F4ED] transition-all duration-200",
             sent
               ? "bg-[#351E1C] scale-100"
               : "bg-[#FF6037] hover:brightness-95",
@@ -389,16 +389,129 @@ function CompactDraftCard({
 }
 
 /* ------------------------------------------------------------------ */
+/* Mobile-Native Compact Flow (<md): Readable, Full-Width, Animated   */
+/* ------------------------------------------------------------------ */
+
+const MOBILE_CHANNELS = [
+  { mode: 0 as const, label: "Quote", icon: <GmailLogo /> },
+  { mode: 1 as const, label: "Schedule", icon: <WhatsAppLogo /> },
+  { mode: 2 as const, label: "Web form", icon: <ClipboardIcon /> },
+] as const;
+
+function MobileDraftCard({
+  activeMode,
+  phase,
+  onApprove,
+}: {
+  activeMode: Mode;
+  phase: Phase;
+  onApprove: () => void;
+}) {
+  const currentReply = DRAFT_REPLIES[activeMode];
+  const [typedChars, setTypedChars] = useState(0);
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    if (!sent) return;
+    const nextTimer = setTimeout(() => {
+      onApprove();
+    }, 850);
+    return () => clearTimeout(nextTimer);
+  }, [sent, onApprove]);
+
+  useEffect(() => {
+    if (phase !== "drafting") return;
+    let count = 0;
+    const typeInterval = setInterval(() => {
+      count += 1;
+      setTypedChars(count);
+      if (count >= currentReply.length) {
+        clearInterval(typeInterval);
+      }
+    }, 28);
+    return () => clearInterval(typeInterval);
+  }, [activeMode, phase, currentReply]);
+
+  return (
+    <div className={cn(CARD_BASE, "w-full gap-2.5 p-3.5")}>
+      <div className="flex items-center justify-between gap-2 border-b border-[#ECECDC] pb-2">
+        <div className="flex items-center gap-2">
+          <p className="font-display text-[13.5px] leading-tight font-bold text-[#351E1C]">
+            Ready Draft
+          </p>
+          <span className="font-body text-[11px] text-[#733635]">Review &amp; send</span>
+        </div>
+        {phase === "drafting" && (
+          <span className="size-2 rounded-full bg-[#FF6037]" aria-hidden />
+        )}
+      </div>
+
+      <div className="min-h-[54px] rounded-[6px] bg-[#ECECDC]/45 px-3 py-2.5">
+        {phase === "drafting" ? (
+          <p className="font-body text-[12px] leading-[1.5] font-medium text-[#351E1C]">
+            <span>{currentReply.slice(0, typedChars)}</span>
+            <span
+              className="ml-0.5 inline-block h-[11px] w-[2px] animate-pulse bg-[#351E1C] align-baseline"
+              aria-hidden
+            />
+          </p>
+        ) : (
+          <div className="flex items-center gap-2 py-1 text-[#733635]/75">
+            <span className="inline-block size-1.5 animate-pulse rounded-full bg-[#733635]/50" />
+            <span className="font-body text-[11.5px] italic">Awaiting AI routing…</span>
+          </div>
+        )}
+      </div>
+
+      <div className="flex items-center justify-end">
+        <button
+          type="button"
+          onClick={() => {
+            if (!sent) {
+              setTypedChars(currentReply.length);
+              setSent(true);
+            }
+          }}
+          className={cn(
+            "inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-[6px] px-4 py-2 font-body text-[11px] leading-none font-semibold tracking-wider text-[#F5F4ED] uppercase transition-all duration-200",
+            sent ? "bg-[#351E1C]" : "bg-[#FF6037] active:brightness-95",
+          )}
+        >
+          {sent ? "✓ Sent" : "Approve & Send"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function MobileVerticalSignal({ active }: { active: boolean }) {
+  return (
+    <div aria-hidden className="relative flex h-5 items-center justify-center">
+      <span className="h-full border-l-[1.5px] border-dashed border-[#733635]/55" />
+      <span
+        className={cn(
+          "absolute size-2 rounded-full border border-[#351E1C] bg-[#A0C9CB] transition-all duration-300",
+          active ? "scale-100 opacity-100" : "scale-75 opacity-35",
+        )}
+      />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Master Schematic Layout: Sequential Left-to-Right Wave Flow        */
 /* ------------------------------------------------------------------ */
 
 export function AdminIntakeDiagram() {
+  const { ref, shouldAnimate } = useInView(0.2);
   const [activeMode, setActiveMode] = useState<Mode>(0);
   const [phase, setPhase] = useState<Phase>("input");
   const [cycleKey, setCycleKey] = useState(0);
 
-  // 7.5s sequential wave cycle
+  // 7.5s sequential wave cycle (starts on scroll into view, pauses off-screen)
   useEffect(() => {
+    if (!shouldAnimate) return;
+
     // 1.5s: Phase 2 — AI Agent Routing at Card 2 (Connector 1 signal arrived)
     const routingTimer = setTimeout(() => {
       setPhase("routing");
@@ -421,7 +534,7 @@ export function AdminIntakeDiagram() {
       clearTimeout(draftingTimer);
       clearTimeout(cycleTimer);
     };
-  }, [activeMode, cycleKey]);
+  }, [activeMode, cycleKey, shouldAnimate]);
 
   const selectMode = (m: Mode) => {
     setActiveMode(m);
@@ -446,6 +559,7 @@ export function AdminIntakeDiagram() {
 
   return (
     <DiagramFrame
+      containerRef={ref}
       label="An incoming client message is analyzed by an AI agent and prepared into a ready-to-send draft"
       desktop={
         <div className="relative flex h-[480px] w-[960px] items-center justify-center select-none bg-transparent">
@@ -799,17 +913,87 @@ export function AdminIntakeDiagram() {
         </div>
       }
       mobile={
-        <div className="flex flex-col items-center gap-3">
-          <CompactRequestCard activeMode={activeMode} onToggle={toggle} />
-          <DownArrow />
-          <CompactRoutingCard
-            activeMode={activeMode}
-            phase={phase}
-            onSelect={selectMode}
-          />
-          <DownArrow />
-          <CompactDraftCard
-            key={`${activeMode}-${phase}`}
+        <div className="mx-auto flex w-full max-w-[360px] flex-col items-stretch select-none">
+          {/* Interactive channel switcher (thumb-sized tabs) */}
+          <div className="mb-3 grid grid-cols-3 gap-1.5">
+            {MOBILE_CHANNELS.map((ch) => {
+              const isSelected = activeMode === ch.mode;
+              return (
+                <button
+                  key={ch.label}
+                  type="button"
+                  onClick={() => selectMode(ch.mode)}
+                  aria-pressed={isSelected}
+                  className={cn(
+                    "flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border px-2 py-1.5 font-body text-[11px] font-semibold transition-all duration-200",
+                    isSelected
+                      ? "border-[#351E1C]/25 bg-[#F5F4ED] text-[#351E1C] shadow-sm"
+                      : "border-transparent bg-[#F5F4ED]/65 text-[#733635]",
+                  )}
+                >
+                  <span className="flex shrink-0 scale-90 items-center">{ch.icon}</span>
+                  <span>{ch.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Step 1: Full-width Incoming Request */}
+          <div className={cn(CARD_BASE, "w-full gap-2 p-3.5")}>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                {REQUEST_MODES[activeMode].header}
+                <p className="font-display text-[13.5px] leading-tight font-bold text-[#351E1C]">
+                  {REQUEST_MODES[activeMode].title}
+                </p>
+              </div>
+              <span className="font-body text-[9.5px] font-semibold tracking-wider text-[#733635] uppercase">
+                Inbound
+              </span>
+            </div>
+            <div className="rounded-[6px] bg-[#ECECDC]/50 px-3 py-2">
+              <p className="font-body text-[12px] leading-snug font-medium text-[#351E1C]">
+                &ldquo;{REQUEST_MODES[activeMode].question}&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <MobileVerticalSignal active={phase === "routing" || phase === "drafting"} />
+
+          {/* Step 2: Compact Inline AI Agent Routing Strip */}
+          <div className={cn(CARD_BASE, "w-full gap-2 px-3.5 py-3")}>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="size-2 animate-pulse rounded-full bg-[#A0C9CB]" aria-hidden />
+                <p className="font-display text-[13.5px] font-bold text-[#351E1C]">AI Agent</p>
+              </div>
+              <span className="font-body text-[10px] font-medium text-[#733635]">
+                Trained on team data
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#ECECDC] bg-[#ECECDC]/70 px-2 py-1 font-body text-[10.5px] font-semibold text-[#351E1C]">
+                <span aria-hidden>✓</span> Knowledge base
+              </span>
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1 font-body text-[10.5px] font-semibold transition-all duration-300",
+                  phase === "routing" || phase === "drafting"
+                    ? "border-[#A0C9CB] bg-[#A0C9CB]/30 text-[#351E1C]"
+                    : "border-[#C8C2B6]/60 bg-transparent text-[#733635]",
+                )}
+              >
+                <span aria-hidden>{phase === "routing" || phase === "drafting" ? "✓" : "○"}</span>
+                {DYNAMIC_ROUTES[activeMode].label}
+              </span>
+            </div>
+          </div>
+
+          <MobileVerticalSignal active={phase === "drafting"} />
+
+          {/* Step 3: Full-width Live Ready Draft */}
+          <MobileDraftCard
+            key={`mobile-${activeMode}-${phase}`}
             activeMode={activeMode}
             phase={phase}
             onApprove={toggle}

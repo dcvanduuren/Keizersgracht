@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState, type TouchEvent } from "react";
 import { cn } from "@/lib/cn";
 
 export type Photo = { src: string; alt: string };
@@ -17,14 +17,34 @@ type PhotoSliderProps = {
 const arrowClass =
   "pointer-events-auto flex size-9 items-center justify-center rounded-full bg-frosted-white text-espresso shadow-card backdrop-blur-sm transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espresso";
 
-/** Click-through photo stack; controls appear only on hover or keyboard focus. */
+/** Click-through / swipeable photo stack; controls show softly on touch and on desktop hover/focus. */
 export function PhotoSlider({ photos, sizes, preload, controlsClassName }: PhotoSliderProps) {
   const [index, setIndex] = useState(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const count = photos.length;
   const go = (step: number) => setIndex((i) => (i + step + count) % count);
 
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    if (count <= 1 || e.touches.length !== 1) return;
+    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    if (count <= 1 || !touchStartRef.current || e.changedTouches.length === 0) return;
+    const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
+    const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      go(dx < 0 ? 1 : -1);
+    }
+  };
+
   return (
-    <div className="group/slider absolute inset-0">
+    <div
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="group/slider absolute inset-0 touch-pan-y"
+    >
       {photos.map((photo, i) => (
         <div
           key={photo.src}
@@ -48,7 +68,7 @@ export function PhotoSlider({ photos, sizes, preload, controlsClassName }: Photo
       {count > 1 && (
         <div
           className={cn(
-            "pointer-events-none absolute inset-0 z-20 flex items-center justify-between px-3 opacity-0 transition-opacity duration-200 group-hover/slider:opacity-100 group-has-focus-visible/slider:opacity-100",
+            "pointer-events-none absolute inset-0 z-20 flex items-center justify-between px-3 opacity-90 transition-opacity duration-200 md:opacity-0 md:group-hover/slider:opacity-100 md:group-has-focus-visible/slider:opacity-100",
             controlsClassName,
           )}
         >

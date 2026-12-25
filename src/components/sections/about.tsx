@@ -1,44 +1,40 @@
 import { Asset } from "@/components/ui/asset";
-import { Badge } from "@/components/ui/badge";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PhotoSlider } from "@/components/ui/photo-slider";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { TeamDots } from "@/components/ui/team-dots";
 import { team, type TeamMember } from "@/data/team";
 
 function TeamCard({ member }: { member: TeamMember }) {
   return (
     <article
       tabIndex={0}
-      className="group relative flex h-[460px] flex-col justify-end overflow-hidden rounded-[3px] bg-sand shadow-card transition-transform duration-300 hover:-translate-y-0.5 focus-visible:-translate-y-0.5 has-focus-visible:-translate-y-0.5 focus:outline-none"
+      className="group relative flex h-[470px] flex-col justify-end overflow-hidden rounded-[9px] border border-border-hairline bg-sand shadow-card transition-transform duration-300 hover:-translate-y-0.5 focus-visible:-translate-y-0.5 has-focus-visible:-translate-y-0.5 focus:outline-none lg:h-[430px]"
     >
-      {/* Fills the area above the collapsed text sheet so the photo's centre (the eyes) stays visible */}
-      <div className="absolute inset-x-0 top-0 bottom-24 overflow-hidden bg-sand">
+      {/* Mobile (<lg): photo fills remaining flex height cleanly above the visible bio. Desktop (lg+): absolute above 92px hover sheet. */}
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-sand lg:absolute lg:inset-x-0 lg:top-0 lg:bottom-[92px]">
         <PhotoSlider
           photos={member.photos}
-          sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
-          controlsClassName="bottom-28"
+          sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+          controlsClassName="lg:bottom-24"
         />
       </div>
 
-      {/* Floating text sheet at bottom: moves up on hover */}
-      <div className="relative z-10 flex flex-col justify-between bg-sand p-5 shadow-[0_-4px_16px_rgba(53,30,28,0.04)] transition-transform duration-300 ease-out">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="font-display text-[19px] leading-snug font-bold tracking-name text-espresso">
+      {/* Bottom sheet: bio visible cleanly by default on mobile (<lg); expands on hover/focus on desktop (lg+) */}
+      <div className="relative z-10 flex min-h-[92px] flex-col justify-center bg-sand px-5 py-4 shadow-[0_-4px_16px_rgba(53,30,28,0.04)] transition-transform duration-300 ease-out">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="whitespace-nowrap font-display text-[18px] leading-snug font-bold tracking-name text-espresso">
               {member.name}
             </h3>
             <a
               href={member.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 transition-transform hover:scale-105"
               aria-label={`${member.name}'s LinkedIn profile`}
+              title={`${member.name} on LinkedIn`}
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-[6px] border border-border-subtle/75 bg-canvas transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0A66C2]/45 hover:bg-[#0A66C2]/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espresso lg:size-7"
             >
-              <Badge variant="link">
-                <Asset name="icon-linkedin" width={12} height={12} />
-                LinkedIn
-              </Badge>
+              <Asset name="icon-linkedin" width={13} height={13} />
             </a>
           </div>
           <p
@@ -49,10 +45,10 @@ function TeamCard({ member }: { member: TeamMember }) {
             {member.discipline}
           </p>
 
-          {/* Body text expands on hover */}
-          <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100 group-has-focus-visible:grid-rows-[1fr] group-has-focus-visible:opacity-100">
+          {/* Visible by default on mobile (<lg); expands on hover/focus on desktop (lg+) */}
+          <div className="grid grid-rows-[1fr] opacity-100 transition-all duration-300 ease-out lg:grid-rows-[0fr] lg:opacity-0 lg:group-hover:grid-rows-[1fr] lg:group-hover:opacity-100 lg:group-focus-visible:grid-rows-[1fr] lg:group-focus-visible:opacity-100 lg:group-has-focus-visible:grid-rows-[1fr] lg:group-has-focus-visible:opacity-100">
             <div className="overflow-hidden">
-              <p className="pt-2 font-body text-body-sm leading-[1.65] text-terracotta">{member.bio}</p>
+              <p className="pt-2 font-body text-body-sm leading-[1.6] text-terracotta">{member.bio}</p>
             </div>
           </div>
         </div>
@@ -63,19 +59,24 @@ function TeamCard({ member }: { member: TeamMember }) {
 
 export function About() {
   return (
-    <section id="about" className="bg-gradient-aqua">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-12 md:px-10 md:py-16 xl:grid-cols-[380px_1fr] xl:gap-16 xl:px-16">
-        <div className="flex flex-col gap-6">
-          <Eyebrow tone="coral">About us</Eyebrow>
-          <SectionHeading>Based in Amsterdam. Working everywhere.</SectionHeading>
-          <p className="font-body text-body leading-body text-terracotta">
-            We are engineers and researchers based in Amsterdam. No account managers, no layers, and no junior
-            handoffs — you collaborate directly with the two people designing the system and writing the code.
+    <section id="about" className="bg-section-aqua">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-5 py-16 md:gap-14 md:px-12 md:py-28 lg:grid-cols-[minmax(0,440px)_1fr] lg:items-stretch lg:gap-16 lg:px-16 xl:gap-24 xl:px-20">
+        {/* Left column: left-aligned, concise and centered cleanly alongside the founder cards */}
+        <div className="flex flex-col justify-center gap-6">
+          <div className="flex flex-col gap-5">
+            <Eyebrow tone="coral">About us</Eyebrow>
+            <SectionHeading className="max-w-[440px]">
+              Based in Amsterdam. Working everywhere.
+            </SectionHeading>
+          </div>
+          <p className="max-w-[420px] font-body text-body leading-body text-terracotta">
+            Two engineers, no account managers, and no layers. You talk directly with the people
+            designing your system and writing the code.
           </p>
-          <TeamDots>Amsterdam · Global</TeamDots>
         </div>
-        {/* Right-aligned, equal-sized wider card grid */}
-        <div className="grid w-full max-w-[660px] items-stretch gap-6 sm:grid-cols-2 lg:ml-auto">
+
+        {/* Right column: equal-height founder cards aligned cleanly to the right rail */}
+        <div className="grid w-full max-w-[640px] items-stretch gap-5 sm:grid-cols-2 lg:ml-auto">
           {team.map((member) => (
             <TeamCard key={member.name} member={member} />
           ))}

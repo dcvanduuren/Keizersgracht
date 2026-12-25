@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/cn";
 
 const base =
-  "inline-flex items-center justify-center gap-2.5 rounded-[3px] bg-coral px-7 py-4 font-body text-body font-semibold tracking-button text-espresso transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-card hover:brightness-[0.97] active:translate-y-0 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espresso";
+  "inline-flex items-center justify-center gap-2.5 rounded-[6px] bg-coral/90 px-7 py-4 font-body text-body font-semibold tracking-button text-espresso transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-coral hover:shadow-card active:translate-y-0 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espresso";
 
 type AnchorProps = ComponentPropsWithoutRef<"a"> & { href: string };
 type NativeButtonProps = ComponentPropsWithoutRef<"button"> & { href?: undefined };

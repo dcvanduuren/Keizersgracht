@@ -17,7 +17,7 @@ const sintony = Sintony({
   display: "swap",
 });
 
-const fullTitle = `${SITE_NAME} — ${SITE_TAGLINE}`;
+const fullTitle = `${SITE_NAME} · ${SITE_TAGLINE}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
