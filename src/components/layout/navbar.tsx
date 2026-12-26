@@ -77,7 +77,7 @@ export function Navbar() {
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-0 border-b border-border-hairline bg-canvas/95 backdrop-blur-md transition-opacity duration-200 ease-out",
+          "pointer-events-none absolute inset-0 bg-canvas/95 backdrop-blur-md transition-opacity duration-200 ease-out",
           isScrolled || menuOpen ? "opacity-100" : "opacity-0",
         )}
       />
