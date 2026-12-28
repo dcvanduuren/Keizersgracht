@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Room enough to pin a full-height section while scrolling. Keep in sync with services.tsx. */
+@custom-variant runway (@media (min-width: 1024px) and (min-height: 640px));
+
 @theme {
   /* Fonts */
   --font-display: var(--font-sintony), sans-serif;
