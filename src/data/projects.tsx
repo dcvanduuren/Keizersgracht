@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { AdminIntakeDiagram } from "@/components/sections/diagrams/admin-intake-diagram";
-import { SwgSurveyDiagram } from "@/components/sections/diagrams/swg-survey-diagram";
+import { SwgAnswersDiagram } from "@/components/sections/diagrams/swg-answers-diagram";
 import { WarrantyClaimsDiagram } from "@/components/sections/diagrams/warranty-claims-diagram";
 import type { ReactNode } from "react";
 
@@ -38,9 +38,9 @@ export const projects: Project[] = [
     id: "clean-water",
     eyebrow: "02 · Internal apps",
     eyebrowTone: "terracotta",
-    title: "Measuring sanitation impact across rural Indonesia.",
+    title: "Showing how villages really live with water and sanitation.",
     description:
-      "We built the field census app for Safe Water Gardens (SWG), enabling both their team and the Indonesian government to monitor household participation, water quality, and long-term sanitation health.",
+      "A Safe Water Garden cleans a home's wastewater underground, with plants growing on top. We built the app surveyors use to visit homes in Indonesia, even without signal. Every visit adds to one clear picture for Safe Water Gardens, the companies that fund its projects, and the Indonesian government.",
     descriptionClassName: "text-terracotta",
     gradientClassName: "bg-gradient-aqua",
     tags: (
@@ -49,7 +49,7 @@ export const projects: Project[] = [
         <Badge variant="tagAqua">Data</Badge>
       </>
     ),
-    diagram: <SwgSurveyDiagram />,
+    diagram: <SwgAnswersDiagram />,
   },
   {
     id: "price-tool",
