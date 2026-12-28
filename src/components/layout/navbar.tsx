@@ -6,7 +6,7 @@ import { SITE_NAME } from "@/data/site";
 import { cn } from "@/lib/cn";
 
 const links = [
-  { id: "what-we-build", label: "Build", href: "#what-we-build" },
+  { id: "services", label: "Services", href: "#services" },
   { id: "work", label: "Work", href: "#work" },
   { id: "about", label: "About", href: "#about" },
 ] as const;
@@ -17,7 +17,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const sectionIds = ["what-we-build", "work", "how-we-work", "about", "contact"];
+    const sectionIds = ["services", "work", "how-we-work", "about", "contact"];
     let rafId = 0;
 
     const updateNavState = () => {

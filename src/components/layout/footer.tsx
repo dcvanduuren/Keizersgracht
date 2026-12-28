@@ -2,7 +2,7 @@ import Image from "next/image";
 import { SITE_EMAIL, SITE_LOCATION, SITE_NAME } from "@/data/site";
 
 const navLinks = [
-  { label: "Build", href: "#what-we-build" },
+  { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
