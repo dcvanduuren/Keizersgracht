@@ -433,37 +433,14 @@ function MobileDraftCard({
   }, [activeMode, phase, currentReply]);
 
   return (
-    <div className={cn(CARD_BASE, "w-full gap-2.5 p-3.5")}>
-      <div className="flex items-center justify-between gap-2 border-b border-[#ECECDC] pb-2">
-        <div className="flex items-center gap-2">
+    <div className={cn(CARD_BASE, "w-full gap-2 p-3")}>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-col gap-0.5">
           <p className="font-display text-[13.5px] leading-tight font-bold text-[#351E1C]">
             Ready Draft
           </p>
-          <span className="font-body text-[11px] text-[#733635]">Review &amp; send</span>
+          <span className="font-body text-[11px] leading-tight text-[#733635]">Review &amp; send</span>
         </div>
-        {phase === "drafting" && (
-          <span className="size-2 rounded-full bg-[#FF6037]" aria-hidden />
-        )}
-      </div>
-
-      <div className="min-h-[54px] rounded-[6px] bg-[#ECECDC]/45 px-3 py-2.5">
-        {phase === "drafting" ? (
-          <p className="font-body text-[12px] leading-[1.5] font-medium text-[#351E1C]">
-            <span>{currentReply.slice(0, typedChars)}</span>
-            <span
-              className="ml-0.5 inline-block h-[11px] w-[2px] animate-pulse bg-[#351E1C] align-baseline"
-              aria-hidden
-            />
-          </p>
-        ) : (
-          <div className="flex items-center gap-2 py-1 text-[#733635]/75">
-            <span className="inline-block size-1.5 animate-pulse rounded-full bg-[#733635]/50" />
-            <span className="font-body text-[11.5px] italic">Awaiting AI routing…</span>
-          </div>
-        )}
-      </div>
-
-      <div className="flex items-center justify-end">
         <button
           type="button"
           onClick={() => {
@@ -480,13 +457,30 @@ function MobileDraftCard({
           {sent ? "✓ Sent" : "Approve & Send"}
         </button>
       </div>
+
+      <div className="min-h-[54px] rounded-[6px] bg-[#ECECDC]/45 px-3 py-2">
+        {phase === "drafting" ? (
+          <p className="font-body text-[12px] leading-[1.5] font-medium text-[#351E1C]">
+            <span>{currentReply.slice(0, typedChars)}</span>
+            <span
+              className="ml-0.5 inline-block h-[11px] w-[2px] animate-pulse bg-[#351E1C] align-baseline"
+              aria-hidden
+            />
+          </p>
+        ) : (
+          <div className="flex items-center gap-2 py-1 text-[#733635]/75">
+            <span className="inline-block size-1.5 animate-pulse rounded-full bg-[#733635]/50" />
+            <span className="font-body text-[11.5px] italic">Awaiting AI routing…</span>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
 function MobileVerticalSignal({ active }: { active: boolean }) {
   return (
-    <div aria-hidden className="relative flex h-5 items-center justify-center">
+    <div aria-hidden className="relative flex h-3.5 items-center justify-center">
       <span className="h-full border-l-[1.5px] border-dashed border-[#733635]/55" />
       <span
         className={cn(
@@ -915,7 +909,7 @@ export function AdminIntakeDiagram() {
       mobile={
         <div className="mx-auto flex w-full max-w-[360px] flex-col items-stretch select-none">
           {/* Interactive channel switcher (thumb-sized tabs) */}
-          <div className="mb-3 grid grid-cols-3 gap-1.5">
+          <div className="mb-2.5 grid grid-cols-3 gap-1.5">
             {MOBILE_CHANNELS.map((ch) => {
               const isSelected = activeMode === ch.mode;
               return (
@@ -939,8 +933,8 @@ export function AdminIntakeDiagram() {
           </div>
 
           {/* Step 1: Full-width Incoming Request */}
-          <div className={cn(CARD_BASE, "w-full gap-2 p-3.5")}>
-            <div className="flex items-center justify-between gap-2">
+          <div className={cn(CARD_BASE, "w-full gap-2 p-3")}>
+            <div className="flex h-5 items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 {REQUEST_MODES[activeMode].header}
                 <p className="font-display text-[13.5px] leading-tight font-bold text-[#351E1C]">
@@ -961,7 +955,7 @@ export function AdminIntakeDiagram() {
           <MobileVerticalSignal active={phase === "routing" || phase === "drafting"} />
 
           {/* Step 2: Compact Inline AI Agent Routing Strip */}
-          <div className={cn(CARD_BASE, "w-full gap-2 px-3.5 py-3")}>
+          <div className={cn(CARD_BASE, "w-full gap-1.5 p-3")}>
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="size-2 animate-pulse rounded-full bg-[#A0C9CB]" aria-hidden />

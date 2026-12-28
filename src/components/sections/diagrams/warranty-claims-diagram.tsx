@@ -456,8 +456,8 @@ function ClaimsCard({
   className?: string;
 }) {
   return (
-    <div className={cn(card, "gap-2 p-3", className)}>
-      <div className="flex items-center justify-between gap-2">
+    <div className={cn(card, mobile ? "flex-row items-center gap-3 px-3 py-2" : "gap-2 p-3", className)}>
+      <div className={cn(mobile && "flex shrink-0 flex-col gap-0.5")}>
         <p className="font-display text-[12px] leading-tight font-bold text-[#351E1C]">
           Claims filed
         </p>
@@ -467,7 +467,7 @@ function ClaimsCard({
           </p>
         )}
       </div>
-      <div className="flex gap-1.5">
+      <div className={cn("flex gap-1.5", mobile && "flex-1")}>
         {REPAIRS.map((repair, i) => {
           const isFilled = i < completedCount;
           const isLatest = i === latestIndex;
@@ -568,7 +568,7 @@ export function WarrantyClaimsDiagram() {
         </div>
       }
       mobile={
-        <div className="mx-auto flex w-full max-w-[360px] flex-col items-stretch gap-3 bg-transparent select-none">
+        <div className="mx-auto flex w-full max-w-[360px] flex-col items-stretch gap-2 bg-transparent select-none">
           <RepairSlip
             active={active}
             claimed={claimed}

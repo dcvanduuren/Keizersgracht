@@ -140,7 +140,7 @@ export function Navbar() {
           <a
             href="#contact"
             onClick={() => setMenuOpen(false)}
-            className="inline-flex min-h-[36px] shrink-0 items-center rounded-[6px] bg-coral/90 px-3 py-1.5 whitespace-nowrap font-body text-badge font-semibold tracking-nav-caps text-espresso uppercase transition-colors active:bg-coral"
+            className="inline-flex max-[359px]:hidden min-h-[36px] shrink-0 items-center rounded-[6px] bg-coral/90 px-3 py-1.5 whitespace-nowrap font-body text-badge font-semibold tracking-nav-caps text-espresso uppercase transition-colors active:bg-coral"
           >
             Get in touch
           </a>

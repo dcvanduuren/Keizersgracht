@@ -6,7 +6,7 @@ export const CANVAS_H = 480;
 
 /**
  * md+: the pixel-exact Figma canvas (960×480), scaled down to fit.
- * <md: a stacked layout built from the same step pieces.
+ * <md: a compact layout that fits one phone screen together with the title.
  */
 export function DiagramFrame({
   label,
@@ -26,7 +26,7 @@ export function DiagramFrame({
           {desktop}
         </ScaledCanvas>
       </div>
-      <div className="px-4 pt-1 pb-8 md:hidden">{mobile}</div>
+      <div className="px-4 pb-6 md:hidden">{mobile}</div>
     </div>
   );
 }

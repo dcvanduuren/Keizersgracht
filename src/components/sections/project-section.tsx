@@ -41,9 +41,10 @@ export function ProjectSection({
           gradientClassName,
         )}
       >
-        <div className="grid xl:grid-cols-[1fr_2fr]">
-          <div className="flex flex-col justify-between gap-7 px-5 pt-8 pb-6 md:gap-10 md:px-10 md:pt-12 md:pb-8 xl:min-h-[480px] xl:py-14 xl:pr-10 xl:pl-12">
-            <header className="flex flex-col gap-3">
+        {/* Below md the text column dissolves, so the diagram can sit between title and description. */}
+        <div className="flex flex-col md:grid xl:grid-cols-[1fr_2fr]">
+          <div className="contents md:flex md:flex-col md:justify-between md:gap-10 md:px-10 md:pt-12 md:pb-8 xl:min-h-[480px] xl:py-14 xl:pr-10 xl:pl-12">
+            <header className="flex flex-col gap-3 max-md:px-5 max-md:pt-6 max-md:pb-4">
               <Eyebrow tone={eyebrowTone} className="tracking-eyebrow">
                 {eyebrow}
               </Eyebrow>
@@ -51,7 +52,7 @@ export function ProjectSection({
                 {title}
               </h2>
             </header>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 max-md:order-last max-md:px-5 max-md:pb-6">
               <p className={cn("font-body text-body-sm leading-[1.65]", descriptionClassName)}>{description}</p>
               <div className="flex gap-2">{tags}</div>
             </div>

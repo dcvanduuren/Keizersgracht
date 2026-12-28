@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useInView } from "@/lib/use-in-view";
 import { DiagramFrame } from "./diagram-frame";
@@ -26,6 +26,13 @@ const HOMES: HomeVisit[] = [
 const FIRST_VISIT_FRAMES = 4;
 const SENDING = FIRST_VISIT_FRAMES + (HOMES.length - 1) * 2;
 const DONE = SENDING + 1;
+
+/** On mobile the three steps take turns in one spot. */
+const MOBILE_STEPS = [
+  { label: "Visit homes", start: 0, end: FIRST_VISIT_FRAMES - 1 },
+  { label: "See village", start: FIRST_VISIT_FRAMES, end: SENDING - 1 },
+  { label: "Share facts", start: SENDING, end: DONE },
+];
 
 function visitAt(frame: number) {
   if (frame >= SENDING) return { home: HOMES.length - 1, answered: 3 };
@@ -324,10 +331,76 @@ function Connector({ d, isActive }: { d: string; isActive: boolean }) {
   );
 }
 
+function MobileStepPanel({ isActive, children }: { isActive: boolean; children: ReactNode }) {
+  // Only fade in: the content already belongs to the next step when a panel hides.
+  return (
+    <div
+      inert={!isActive}
+      className={cn(
+        "flex flex-col justify-center [grid-area:1/1]",
+        isActive ? "transition-opacity duration-300" : "opacity-0",
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+function MobileSteps({ frame, onSelect }: { frame: number; onSelect: (step: number) => void }) {
+  const activeStep = MOBILE_STEPS.findIndex(({ end }) => frame <= end);
+  return (
+    <div className="mx-auto flex w-full max-w-[360px] flex-col gap-3 select-none">
+      <div className="grid grid-cols-3 gap-1.5">
+        {MOBILE_STEPS.map(({ label }, i) => {
+          const isActive = i === activeStep;
+          return (
+            <button
+              key={label}
+              type="button"
+              onClick={() => onSelect(i)}
+              aria-pressed={isActive}
+              className={cn(
+                "flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border px-1 font-body text-[11px] font-semibold whitespace-nowrap transition-colors duration-200",
+                isActive
+                  ? "border-espresso/25 bg-canvas text-espresso shadow-sm"
+                  : "border-transparent bg-canvas/65 text-terracotta",
+              )}
+            >
+              <span
+                aria-hidden
+                className={cn(
+                  "inline-flex size-[18px] shrink-0 items-center justify-center rounded-[5px] text-[10px] max-[359px]:hidden",
+                  isActive ? "bg-espresso text-canvas" : "bg-espresso/10",
+                )}
+              >
+                {i + 1}
+              </span>
+              {label}
+            </button>
+          );
+        })}
+      </div>
+      <div className="grid">
+        <MobileStepPanel isActive={activeStep === 0}>
+          <Phone frame={Math.min(frame, MOBILE_STEPS[0].end)} className="mx-auto w-[214px]" />
+        </MobileStepPanel>
+        <MobileStepPanel isActive={activeStep === 1}>
+          <Village frame={frame} />
+        </MobileStepPanel>
+        <MobileStepPanel isActive={activeStep === 2}>
+          <Results frame={frame} className="gap-2" />
+          <p className="mt-2 font-body text-[11px] text-terracotta">Example numbers</p>
+        </MobileStepPanel>
+      </div>
+    </div>
+  );
+}
+
 export function SwgAnswersDiagram() {
   const { ref, shouldAnimate, reducedMotion } = useInView(0.3);
   const [animatedFrame, setFrame] = useState(0);
-  const frame = reducedMotion ? DONE : animatedFrame;
+  const [stillFrame, setStillFrame] = useState(DONE);
+  const frame = reducedMotion ? stillFrame : animatedFrame;
 
   useEffect(() => {
     if (!shouldAnimate) return;
@@ -336,6 +409,11 @@ export function SwgAnswersDiagram() {
   }, [frame, shouldAnimate]);
 
   const isSending = frame === SENDING;
+
+  const selectStep = (step: number) => {
+    setFrame(MOBILE_STEPS[step].start);
+    setStillFrame(MOBILE_STEPS[step].end);
+  };
 
   return (
     <DiagramFrame
@@ -366,19 +444,7 @@ export function SwgAnswersDiagram() {
           </p>
         </div>
       }
-      mobile={
-        <div className="mx-auto flex w-full max-w-[360px] flex-col gap-4 select-none">
-          <StepTitle number={1}>Visit every home</StepTitle>
-          <Phone frame={frame} className="mx-auto w-[214px]" />
-          <StepTitle number={2}>See the whole village</StepTitle>
-          <Village frame={frame} />
-          <div className="mt-2">
-            <StepTitle number={3}>Share the facts</StepTitle>
-          </div>
-          <Results frame={frame} />
-          <p className="font-body text-[11px] text-terracotta">Example numbers</p>
-        </div>
-      }
+      mobile={<MobileSteps frame={frame} onSelect={selectStep} />}
     />
   );
 }
