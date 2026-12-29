@@ -14,10 +14,53 @@ const RUNWAY_QUERY = "(min-width: 1024px) and (min-height: 640px)";
 const LAST_STEP_AT = 0.84;
 const LAST_INDEX = services.length - 1;
 
-const accents: Record<ServiceId, { tint: string; dot: string }> = {
-  ai: { tint: "bg-coral/15", dot: "bg-coral" },
-  operations: { tint: "bg-aqua/35", dot: "bg-[#6FA9AD]" },
-  partner: { tint: "bg-[#D7C8C3]/55", dot: "bg-espresso" },
+const accents: Record<
+  ServiceId,
+  {
+    tint: string;
+    dot: string;
+    stroke: string;
+    /** Gentle curved path in viewBox="0 0 112 36" from card edge (0, 18) -> screen bezel */
+    path: string;
+    endY: number;
+    dashArray: string;
+    strokeWidth: number;
+    flowClass: "anim-orbit-flow-16" | "anim-orbit-flow-20";
+  }
+> = {
+  ai: {
+    tint: "bg-coral/15",
+    dot: "bg-coral",
+    stroke: "#FF6037",
+    // Gentle downward glide with round dots
+    path: "M 0 18 C 44 18, 64 29, 112 29",
+    endY: 29,
+    dashArray: "1 7",
+    strokeWidth: 2.3,
+    flowClass: "anim-orbit-flow-16",
+  },
+  operations: {
+    tint: "bg-aqua/35",
+    dot: "bg-[#6FA9AD]",
+    stroke: "#6FA9AD",
+    // Subtle soft S-wave with short pill dashes
+    path: "M 0 18 C 36 8, 76 26, 112 16",
+    endY: 16,
+    dashArray: "5 5",
+    strokeWidth: 2,
+    flowClass: "anim-orbit-flow-20",
+  },
+  partner: {
+    tint: "bg-[#D7C8C3]/55",
+    dot: "bg-espresso",
+    stroke: "#351E1C",
+    // Gentle upward curve with spaced medium dashes
+    path: "M 0 18 C 46 18, 66 7, 112 7",
+    endY: 7,
+    dashArray: "9 7",
+    strokeWidth: 2,
+    flowClass: "anim-orbit-flow-16",
+  },
 };
 
 function ServiceCard({
@@ -29,6 +72,8 @@ function ServiceCard({
   isActive: boolean;
   onSelect: () => void;
 }) {
+  const accent = accents[id];
+
   return (
     <li
       className={cn(
@@ -50,7 +95,7 @@ function ServiceCard({
         >
           <span
             aria-hidden
-            className={cn("size-2 shrink-0 rounded-[2px]", isActive ? accents[id].dot : "bg-espresso/20")}
+            className={cn("size-2 shrink-0 rounded-[2px]", isActive ? accent.dot : "bg-espresso/20")}
           />
           {title}
         </button>
@@ -63,16 +108,36 @@ function ServiceCard({
       >
         <p className="overflow-hidden font-body text-body leading-[1.65] text-terracotta">{summary}</p>
       </div>
+      {/* Subtle gently curved connector bridging the open gap into the screen bezel */}
       <svg
         aria-hidden
-        className="pointer-events-none absolute top-[28px] left-full h-0.5 w-16 xl:w-24"
+        viewBox="0 0 112 36"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute top-[10.5px] left-[calc(100%+1px)] h-[36px] w-20 overflow-visible xl:w-28"
       >
         <path
-          d="M0 1H96"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-          stroke={isActive ? "#FF6037" : "rgba(53,30,28,0.2)"}
-          className={cn(isActive && "anim-orbit-flow-16")}
+          d={accent.path}
+          fill="none"
+          stroke={isActive ? accent.stroke : "rgba(53,30,28,0.18)"}
+          strokeWidth={isActive ? accent.strokeWidth : Math.max(1.6, accent.strokeWidth - 0.35)}
+          strokeLinecap="round"
+          strokeDasharray={accent.dashArray}
+          vectorEffect="non-scaling-stroke"
+          className={cn("transition-colors duration-300", isActive && accent.flowClass)}
+        />
+        <circle
+          cx={0}
+          cy={18}
+          r={isActive ? 3 : 2}
+          fill={isActive ? accent.stroke : "rgba(53,30,28,0.22)"}
+          className="transition-all duration-300"
+        />
+        <circle
+          cx={112}
+          cy={accent.endY}
+          r={isActive ? 3.5 : 2}
+          fill={isActive ? accent.stroke : "rgba(53,30,28,0.22)"}
+          className="transition-all duration-300"
         />
       </svg>
     </li>
@@ -201,9 +266,9 @@ export function Services() {
       className="bg-section-orbit runway:h-[240vh]"
     >
       <div className="py-16 md:py-28 runway:sticky runway:top-[72px] runway:flex runway:h-[calc(100vh-72px)] runway:items-center runway:py-0">
-        <div className="mx-auto grid w-full max-w-[1400px] items-center gap-6 px-5 md:gap-10 md:px-12 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-16 lg:px-16 xl:gap-24 xl:px-20">
-          <div className="flex min-w-0 flex-col gap-6 md:gap-8">
-            <header className="flex max-w-[640px] flex-col gap-4">
+        <div className="mx-auto grid w-full max-w-[1400px] items-center gap-8 px-5 md:gap-10 md:px-12 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-20 lg:px-16 xl:gap-28 xl:px-20">
+          <div className="flex min-w-0 flex-col gap-7 md:gap-10">
+            <header className="flex max-w-[640px] flex-col gap-3.5">
               <Eyebrow tone="coral">Services</Eyebrow>
               <SectionHeading id="services-heading">How we can help your business.</SectionHeading>
             </header>
@@ -227,7 +292,7 @@ export function Services() {
               ))}
             </div>
 
-            <ul className="hidden flex-col gap-3 lg:flex">
+            <ul className="hidden flex-col gap-6 lg:flex">
               {services.map((service, i) => (
                 <ServiceCard
                   key={service.id}
