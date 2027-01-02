@@ -88,8 +88,7 @@ export function Hero() {
                 </svg>
                 <span>Coffee&apos;s on us if you&apos;re nearby.</span>
               </a>
-              <span className="inline-flex shrink-0 items-center gap-1.5 font-body text-micro font-semibold tracking-badge-caps text-taupe uppercase">
-                <span aria-hidden className="anim-live-pulse size-1.5 rounded-full bg-coral" />
+              <span className="shrink-0 font-body text-micro font-semibold tracking-badge-caps text-taupe uppercase">
                 Amsterdam
               </span>
             </div>
